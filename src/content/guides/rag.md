@@ -62,6 +62,7 @@ sources:
     url: 'https://arxiv.org/abs/2307.03172'
     checked: 2026-11-27
 pubDate: 2026-11-27
+updatedDate: 2026-11-29
 tracks:
   - ai-engineer
 ---
@@ -180,7 +181,7 @@ The data can be most kinds of text. [AWS lists](https://aws.amazon.com/what-is/r
 
 Some limits are set by the tool, so check the current page of whichever one you use. As of November 2026, OpenAI's documentation lists a default maximum chunk size of 800 tokens, up to 10 results per search by default (50 at most), and a maximum file size of 512 MB.
 
-Agents, which are AI systems that take several steps on their own, often treat search as one of several tools. And retrieved documents can contain hidden instructions aimed at the model, a trick called prompt injection, so retrieved text is not automatically safe.
+[Agents](/guides/ai-agents/), which are AI systems that take several steps on their own, often treat search as one of several tools. And retrieved documents can contain hidden instructions aimed at the model, a trick called prompt injection, so retrieved text is not automatically safe.
 
 ## How to check a RAG product, and what to read next
 

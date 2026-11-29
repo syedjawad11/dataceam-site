@@ -1,0 +1,73 @@
+{
+  "slug": "ai-agents",
+  "theme": "blueprint",
+  "images": [
+    {
+      "file": "cover",
+      "layout": "cover",
+      "title": "What is an AI agent?",
+      "highlight": "AI agent",
+      "kicker": "Agents explained",
+      "subtitle": "An AI that plans, uses tools, checks what happened and repeats until the job is done.",
+      "icons": ["robot", "gear", "refresh"]
+    },
+    {
+      "file": "agent-loop",
+      "layout": "cycle",
+      "title": "An agent repeats one loop until the job is done",
+      "highlight": "one loop",
+      "center": "Goal",
+      "items": [
+        { "label": "Plan", "text": "Decide the next small step toward the goal." },
+        { "label": "Act", "text": "Use a tool: search, open a file, run code." },
+        { "label": "Observe", "text": "Read what the tool sent back." },
+        { "label": "Decide", "text": "Done, try again, or ask a person?" }
+      ],
+      "note": "A step limit and a human check keep the loop from running on."
+    },
+    {
+      "file": "workflow-vs-agent",
+      "layout": "compare",
+      "title": "A workflow follows a script, an agent picks its own steps",
+      "highlight": "an agent picks its own steps",
+      "columns": [
+        {
+          "heading": "Workflow",
+          "icon": "list",
+          "items": [
+            "Steps are fixed in advance by people",
+            "The model fills in each step",
+            "Same steps for the same input",
+            "Easier to test and to predict"
+          ]
+        },
+        {
+          "heading": "Agent",
+          "icon": "robot",
+          "items": [
+            "The model chooses the next step",
+            "It reads results and changes course",
+            "The path differs from run to run",
+            "More flexible, harder to predict"
+          ]
+        }
+      ],
+      "verdict": "A chatbot is the simplest case: one question, one answer, no tools."
+    },
+    {
+      "file": "office-assistant",
+      "layout": "analogy",
+      "title": "An agent works like a new assistant with limited keys",
+      "highlight": "limited keys",
+      "left": { "heading": "New assistant", "icon": "user" },
+      "right": { "heading": "AI agent", "icon": "robot" },
+      "pairs": [
+        { "left": "A goal and a to-do list", "right": "A task and its own plan" },
+        { "left": "Filing cabinet, phone, email", "right": "Tools: files, search, email" },
+        { "left": "Checks what each call produced", "right": "Reads each tool result" },
+        { "left": "Asks before spending money", "right": "Human approval for risky steps" }
+      ],
+      "note": "Where it stops: a person senses when something feels off. An agent often does not."
+    }
+  ]
+}

@@ -67,6 +67,7 @@ sources:
     url: 'https://deploymentsafety.openai.com/o3'
     checked: 2026-11-28
 pubDate: 2026-11-28
+updatedDate: 2026-11-29
 tracks:
   - ai-engineer
 ---
@@ -187,7 +188,7 @@ Use a reasoning model when the problem has several linked steps and a slip in on
 | Shorten a paragraph or fix the tone of an email | No | Quick, with no hidden steps |
 | Chat about your weekend | No | Waiting adds nothing |
 
-The same split applies in agent setups, where a model plans a job and uses tools in a loop. OpenAI's best-practices page calls reasoning models "the planners" in such jobs, and gives each step to a faster regular model, which it calls "the doer".
+The same split applies in [agent](/guides/ai-agents/) setups, where a model plans a job and uses tools in a loop. OpenAI's best-practices page calls reasoning models "the planners" in such jobs, and gives each step to a faster regular model, which it calls "the doer".
 
 A practical test: ask yourself whether you would do this on paper. If yes, try the reasoning option. If you would answer without thinking, the regular model will do.
 
