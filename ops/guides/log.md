@@ -13,3 +13,4 @@
 | 2026-11-28 | bad-at-maths | 2230 | this commit |
 | 2026-11-28 | reasoning-models | 2569 | this commit |
 | 2026-11-29 | ai-agents | 2339 | this commit |
+| 2026-11-29 | prompt-injection | 2185 | this commit |

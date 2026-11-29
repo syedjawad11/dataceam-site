@@ -1,0 +1,58 @@
+{
+  "slug": "prompt-injection",
+  "theme": "paper",
+  "images": [
+    {
+      "file": "cover",
+      "layout": "cover",
+      "title": "What is prompt injection?",
+      "highlight": "prompt injection",
+      "kicker": "AI safety",
+      "subtitle": "How a line of hidden text can steer an AI assistant, and what lowers the risk.",
+      "icons": ["warning", "mail", "robot"]
+    },
+    {
+      "file": "forged-invoice",
+      "layout": "analogy",
+      "title": "An AI can act like a clerk who obeys every line",
+      "highlight": "obeys every line",
+      "left": { "heading": "Accounts clerk", "icon": "user" },
+      "right": { "heading": "AI assistant", "icon": "robot" },
+      "pairs": [
+        { "left": "Boss's note and a letter land on one desk", "right": "Your request and a web page reach one prompt" },
+        { "left": "Forged invoice: pay this new account", "right": "Hidden line: ignore your rules" },
+        { "left": "Clerk treats every written line as an order", "right": "Model may follow any instruction-like text" },
+        { "left": "Call-back to a known number catches it", "right": "Limited access and approval cap the damage" }
+      ],
+      "note": "Where it stops: a clerk can see who handed over each envelope. A model gets one stream of text."
+    },
+    {
+      "file": "attack-path",
+      "layout": "steps",
+      "title": "One hidden line can redirect the whole task",
+      "highlight": "hidden line",
+      "items": [
+        { "icon": "chat", "label": "You ask", "text": "\"Summarize this web page for me.\"" },
+        { "icon": "globe", "label": "It reads the page", "text": "The assistant fetches the page, hidden text included." },
+        { "icon": "layers", "label": "One stream of text", "text": "Your request and the page merge into one block." },
+        { "icon": "warning", "label": "Hidden line is followed", "text": "The model may obey the planted instruction." },
+        { "icon": "mail", "label": "Data can leave", "text": "Only if it has a way to send, such as email." }
+      ],
+      "note": "With no tools to act, the worst case is usually a bad summary."
+    },
+    {
+      "file": "defense-layers",
+      "layout": "layers",
+      "title": "No single layer stops it, so stack several",
+      "highlight": "stack several",
+      "items": [
+        { "label": "Limited access", "text": "Give the AI only the files and tools it needs." },
+        { "label": "Human approval", "text": "A person confirms sending, buying or deleting." },
+        { "label": "Untrusted labels", "text": "Mark outside content as data, not orders." },
+        { "label": "Filtering", "text": "Screen inputs and outputs for known tricks." },
+        { "label": "Monitoring and testing", "text": "Log tool use. Attack your own setup first." }
+      ],
+      "note": "Every layer can fail. Together they cut the risk. They do not remove it."
+    }
+  ]
+}
