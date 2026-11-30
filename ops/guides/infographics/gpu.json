@@ -1,0 +1,63 @@
+{
+  "slug": "gpu",
+  "theme": "blueprint",
+  "images": [
+    {
+      "file": "cover",
+      "layout": "cover",
+      "title": "Why does AI use GPUs instead of CPUs?",
+      "highlight": "GPUs",
+      "kicker": "Hardware",
+      "subtitle": "Thousands of simple sums at once, and why memory speed matters as much.",
+      "icons": ["chip", "calculator", "server"]
+    },
+    {
+      "file": "clerks-and-gpu",
+      "layout": "analogy",
+      "title": "A GPU is a hall of clerks, not one expert",
+      "highlight": "hall of clerks",
+      "left": { "heading": "Office", "icon": "user" },
+      "right": { "heading": "Chip", "icon": "chip" },
+      "pairs": [
+        { "left": "One senior accountant", "right": "CPU: a few strong cores" },
+        { "left": "A thousand junior clerks", "right": "GPU: thousands of cores" },
+        { "left": "One column each", "right": "One grid cell each" },
+        { "left": "Filing room", "right": "Memory holding parameters" }
+      ],
+      "note": "Where it stops: real cores only help if the job splits into matching pieces."
+    },
+    {
+      "file": "cpu-vs-gpu",
+      "layout": "compare",
+      "title": "A CPU is fast at one job, a GPU at many",
+      "highlight": "many",
+      "columns": [
+        {
+          "heading": "CPU",
+          "icon": "user",
+          "items": ["A few powerful cores", "Varied tasks, one after another", "Runs your apps and system"]
+        },
+        {
+          "heading": "GPU",
+          "icon": "chip",
+          "items": ["Many simpler cores", "Same sum on lots of data at once", "Built for graphics, suits AI"]
+        }
+      ],
+      "verdict": "AI is mostly matching sums, so a crowd beats one expert."
+    },
+    {
+      "file": "memory-by-size",
+      "layout": "bars",
+      "title": "Big models need more memory than one GPU holds",
+      "highlight": "more memory than one GPU holds",
+      "items": [
+        { "label": "One H100 GPU", "value": 80, "display": "80 GB" },
+        { "label": "7B model", "value": 14, "display": "14 GB" },
+        { "label": "70B model", "value": 140, "display": "140 GB" },
+        { "label": "405B model", "value": 810, "display": "810 GB" }
+      ],
+      "note": "Weights only, at 16-bit: about 2 GB per billion parameters.",
+      "source": "Hugging Face, Optimizing LLMs for Speed and Memory; Meta, Llama 3 paper; checked November 30, 2026"
+    }
+  ]
+}

@@ -65,7 +65,7 @@ sources:
     url: 'https://www.copyright.gov/ai/'
     checked: 2026-11-26
 pubDate: 2026-11-26
-updatedDate: 2026-11-28
+updatedDate: 2026-11-30
 tracks:
   - ai-engineer
 ---
@@ -149,7 +149,7 @@ You can also shape an already trained model yourself, with fine-tuning or with c
 
 ## How long does AI training take and what does it cost?
 
-For large models, training takes weeks of computing on thousands of chips. The chips are graphics processing units (GPUs), processors built to do huge numbers of simple calculations at once, and the training needs far more than one machine can hold. Meta's paper says its largest Llama 3 model was trained on up to 16,000 H100 GPUs, a data-center chip from NVIDIA with 80 GB of memory each.
+For large models, training takes weeks of computing on thousands of chips. The chips are graphics processing units (GPUs), [processors built to do huge numbers of simple calculations at once](/guides/gpu/), and the training needs far more than one machine can hold. Meta's paper says its largest Llama 3 model was trained on up to 16,000 H100 GPUs, a data-center chip from NVIDIA with 80 GB of memory each.
 
 Companies report effort in GPU hours, meaning one chip working for one hour. The [Llama 3 8B card](https://huggingface.co/meta-llama/Meta-Llama-3-8B) lists 1.3 million GPU hours. Here is what that means in time, as a sum only (the card doesn't say how many chips were used):
 

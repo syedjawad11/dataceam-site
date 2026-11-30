@@ -15,3 +15,4 @@
 | 2026-11-29 | ai-agents | 2339 | this commit |
 | 2026-11-29 | prompt-injection | 2185 | this commit |
 | 2026-11-30 | fine-tuning-vs-prompting | 2254 | this commit |
+| 2026-11-30 | gpu | 2403 | this commit |
