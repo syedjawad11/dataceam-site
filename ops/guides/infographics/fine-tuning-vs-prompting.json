@@ -1,0 +1,72 @@
+{
+  "slug": "fine-tuning-vs-prompting",
+  "theme": "daylight",
+  "images": [
+    {
+      "file": "cover",
+      "layout": "cover",
+      "title": "Fine-Tuning vs Prompt Engineering vs RAG",
+      "highlight": "Prompt Engineering",
+      "kicker": "Customizing AI",
+      "subtitle": "What each one changes, what it costs, and which to try first.",
+      "icons": ["pencil", "book", "school"]
+    },
+    {
+      "file": "new-hire-analogy",
+      "layout": "analogy",
+      "title": "Three ways to get a new hire ready",
+      "highlight": "new hire",
+      "left": { "heading": "New staff member", "icon": "user" },
+      "right": { "heading": "AI model", "icon": "robot" },
+      "pairs": [
+        { "left": "Written instruction sheet", "right": "Prompt engineering" },
+        { "left": "Reference binder to check", "right": "RAG" },
+        { "left": "Training course", "right": "Fine-tuning" },
+        { "left": "Same person, new habits", "right": "Model itself is changed" }
+      ],
+      "note": "Where it stops: a course also teaches facts. Fine-tuning mostly shapes habits, and makes a new model."
+    },
+    {
+      "file": "behavior-or-knowledge",
+      "layout": "compare",
+      "title": "First ask: is it a behavior or a knowledge problem?",
+      "highlight": "behavior or a knowledge problem",
+      "columns": [
+        {
+          "heading": "Behavior problem",
+          "icon": "pencil",
+          "items": [
+            "Tone is off",
+            "Format keeps changing",
+            "Style is not yours",
+            "Try a prompt with examples, then fine-tuning"
+          ]
+        },
+        {
+          "heading": "Knowledge problem",
+          "icon": "book",
+          "items": [
+            "Facts are missing or stale",
+            "Needs your private documents",
+            "Answers must cite a source",
+            "Try RAG"
+          ]
+        }
+      ],
+      "verdict": "Match the fix to the problem. Extra documents will not fix a tone problem."
+    },
+    {
+      "file": "decision-ladder",
+      "layout": "steps",
+      "title": "Climb one step at a time, and test at each",
+      "highlight": "test at each",
+      "items": [
+        { "icon": "list", "label": "Write test questions", "text": "Collect 20 or more real cases with the answers you want." },
+        { "icon": "pencil", "label": "Improve the prompt", "text": "Clear instructions plus a few example replies." },
+        { "icon": "book", "label": "Add RAG", "text": "If the facts are wrong, let the model read your documents." },
+        { "icon": "school", "label": "Consider fine-tuning", "text": "If tone or format still will not hold, train on 50 or more examples." }
+      ],
+      "note": "Stop at the first step that passes your tests."
+    }
+  ]
+}
