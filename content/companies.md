@@ -1,11 +1,11 @@
 ---
 page: companies
-status: DRAFT v4 — moved from Home to /companies/, "we" voice (T-021, 2026-11-21), for Jawad's approval in the PR
+status: DRAFT v5 — "I" voice, form at /start/, slim header and footer (T-033, 2026-12-25), for Jawad's approval in the PR
 title: "License your company's records to AI-data buyers | Dataceam"
-description: "Dataceam is an independent referrer. We introduce companies that hold years of business records to AI-data buyers who pay to license them. Free to you."
+description: "Dataceam is an independent referrer. I introduce companies that hold years of business records to AI-data buyers who pay to license them. Free to you."
 ---
 
-<!-- Source of truth for /companies/ copy (was Home before T-021). Layout notes are in [brackets]. -->
+<!-- Source of truth for /companies/ copy. Layout notes are in [brackets]. Voice: "I/me" (T-033). No name and no location on this page. -->
 
 ## Hero
 
@@ -13,11 +13,19 @@ description: "Dataceam is an independent referrer. We introduce companies that h
 
 # Your company's records may be worth money to an AI lab
 
-AI developers have used up most of the public web. Now they pay to license something it doesn't hold: the record of how real businesses work. A small number of buyers run programmes that pay companies for it. We find companies that may qualify and introduce them. That's the whole job.
+AI developers now pay to license the record of how real businesses work. I find companies that may qualify and introduce them to a buyer.
 
-[Figures line:] The buyers we refer to publish payouts from around **$50,000 to over $1 million** per company. That's their range, not a promise: each buyer prices each company itself.
+[Figures line:] The buyers I refer to publish payouts from around **$50,000 to over $1 million** per company. That's their range, not a promise: each buyer prices each company itself.
 
-[Buttons:] Email us about your company (mailto) · Looking for AI-training work? (/jobs/)
+[Button, one only:] Check if your company fits (/start/?src=site&path=company)
+
+## Who you'll deal with
+
+[Short block directly under the hero:]
+
+**Who you'll deal with.** An independent referrer. I reply to every enquiry myself. This is a new service, so there are no past deals to show yet. You speak to the buyer directly and decide for yourself.
+
+[Link:] Referral disclosure (/disclosure/)
 
 ## What buyers pay for
 
@@ -60,22 +68,22 @@ These tiers come from the buyers' own public pages. They're indicative, not an o
 - **Ownership:** the data is yours to license, not held for clients under contract.
 - **Running or closed:** records from a company that has shut down or is in liquidation can qualify. The liquidator or trustee usually has to approve.
 
-Strong sectors: software and IT services, agencies, logistics, manufacturing, wholesale and B2B services.
+Strong sectors: software and IT services, game studios, agencies, logistics, manufacturing, wholesale and B2B services.
 
-Not sure? Email us and we'll tell you straight.
+Not sure? Fill in the short form (/start/?src=site&path=company) and I'll tell you straight.
 
 ## How an introduction works
 
-1. **You email us.** A few lines: what the company does, roughly how many staff, which tools you use and for how long. No data changes hands.
-2. **We tell you if there's a fit, and with whom.** If a buyer's published criteria fit, we name the buyer and explain its process. If nothing fits, we say so.
-3. **We introduce you, with your OK.** Depending on the buyer, you register through our referral link or we submit your company by name. From then on you deal with the buyer directly.
+1. **You fill in a short form.** A few questions: what the company does, roughly how many staff, where its records are and for how long. No data changes hands.
+2. **I tell you if there's a fit, and with whom.** If a buyer's published criteria fit, I name the buyer and explain its process. If nothing fits, I say so.
+3. **I introduce you, with your OK.** Depending on the buyer, you register through my referral link or I submit your company by name. From then on you deal with the buyer directly.
 4. **The buyer reviews and decides.** Buyers run their own checks, often a short interview and then a call about your data. Any agreement, price and payment is between you and them.
 
 ## Before you sign
 
 ### Get these in writing
 
-We're not a party to any deal, so we can't promise how a buyer will handle your data. Buyers publish commitments like these. Make sure they're in your contract.
+I'm not a party to any deal, so I can't promise how a buyer will handle your data. Buyers publish commitments like these. Make sure they're in your contract.
 
 - Who owns the data afterwards
 - Exactly which systems and date ranges are in scope
@@ -86,15 +94,15 @@ We're not a party to any deal, so we can't promise how a buyer will handle your 
 
 Take your own legal and data-protection advice before you sign.
 
-## How we're paid
+## How I'm paid
 
 ### An independent referrer
 
-We take part in the referral programmes of a small number of AI-data buyers and AI-training platforms. We're not employed by any of them, we don't speak or sign for them, and we can't promise you anything on their behalf.
+I take part in the referral programmes of a small number of AI-data buyers. I'm not employed by any of them, I don't speak or sign for them, and I can't promise you anything on their behalf.
 
-We don't name the buyers on this site because the list changes as programmes open and close. Before any introduction we'll tell you exactly which company it is, and you decide.
+I don't name the buyers on this site because the list changes as programmes open and close. Before any introduction I'll tell you exactly which company it is, and you decide.
 
-[Disclosure, visible, exact:] Dataceam is a referrer only. If a company we introduce signs with a buyer, the buyer may pay us a referral fee. You pay nothing for the introduction.
+[Disclosure, visible, exact:] Dataceam is a referrer only. If a company I introduce signs with a buyer, the buyer may pay me a referral fee. You pay nothing for the introduction.
 
 [Link:] Referral disclosure (/disclosure/)
 
@@ -107,16 +115,12 @@ We don't name the buyers on this site because the list changes as programmes ope
 
 [Link:] All insights (/insights/)
 
-## Experts band
-
-Not here for a company? If you're a lawyer, engineer, doctor, analyst or other specialist, see what paid AI-training work is on offer and what it pays.
-
-[Button: See AI-training work → /jobs/]
+[The "Experts band" that linked to /jobs/ is removed: this page has no link to /jobs/.]
 
 ## Contact
 
-### Ask whether your company fits
+### Check if your company fits
 
-Email us a few lines about your company. We'll reply with whether a buyer is likely to fit, which one, and what it publishes. No commitment, and no data shared.
+Answer a few questions about your company. I'll reply within 2 working days with whether a buyer is likely to fit, which one, and what it publishes. No commitment, and no data shared.
 
-[Button: Email us] Or write directly to [site.email]
+[Button: Check if your company fits → /start/?src=site&path=company] Or write directly to [site.email]

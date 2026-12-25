@@ -27,10 +27,45 @@ const rules = [
 const REFERRER_ONLY = 'Dataceam is a referrer only.';
 const disclosures = {
   companies:
-    'Dataceam is a referrer only. If a company we introduce signs with a buyer, the buyer may pay us a referral fee. You pay nothing for the introduction.',
+    'Dataceam is a referrer only. If a company I introduce signs with a buyer, the buyer may pay me a referral fee. You pay nothing for the introduction.',
   jobs: "Dataceam is a referrer only. If you're hired through one of these links, the platform may pay us a referral bonus. You pay nothing.",
-  faq: 'If a deal or a hire happens, the buyer or platform may pay us a referral fee. It costs you nothing.',
+  faq: 'If a deal or a hire happens, the buyer or platform may pay me a referral fee. It costs you nothing.',
+  partners:
+    'If you join a programme through my link and a company you introduce signs, the programme may pay me a bonus. It is paid by the programme and is not taken from your reward.',
 };
+// Pages whose copy must also carry the short line. /partners/ needs only its own.
+const REFERRER_ONLY_PAGES = ['companies', 'jobs', 'faq'];
+// The enquiry pages (T-033) never link to /jobs/, with or without query or hash.
+const NO_JOBS_LINK_FILES = [
+  'dist/start/index.html',
+  'dist/partners/index.html',
+  'dist/companies/index.html',
+];
+// Relative or absolute (dataceam.com, www.dataceam.com), any query or hash.
+const JOBS_LINK =
+  /\bhref\s*=\s*(["'])(?:https?:\/\/(?:www\.)?dataceam\.com)?\/jobs\/(?:[?#][^"']*)?\1/gi;
+const PLACEHOLDER = '[TO FILL';
+// /partners/ shows no money figures, percentages or example earnings.
+const MONEY_RULE =
+  /(?:US\$|[$€£])\s?\d[\d.,]*(?:\s?[kKmM]\b)?|\d\s?[€£]|\d\s?%|\d\s?(?:percent|per\s+cent)\b/gi;
+// "I" voice pages (T-033): no "we" wording and no location in the visible
+// body text. <option> text is skipped: it is the form's country list.
+const I_VOICE_FILES = [
+  'dist/start/index.html',
+  'dist/partners/index.html',
+  'dist/companies/index.html',
+  'dist/faq/index.html',
+];
+const WE_RULE = /\b(?:we(?:['’](?:re|ll|ve|d))?|us|ours?)\b/gi;
+const MALTA_RULE = /\bMalta\b/gi;
+
+// Visible body text: no head, scripts or styles, optionally no <option> text.
+function visibleText(source, { options = true } = {}) {
+  const dropped = options
+    ? /<(head|script|style)\b[\s\S]*?<\/\1\s*>/gi
+    : /<(head|script|style|option)\b[\s\S]*?<\/\1\s*>/gi;
+  return metadataText(source.replace(dropped, ' ').replace(/<[^>]*>/g, ' '));
+}
 const NOTICE = 'Referral links: we may earn a fee if you join through them.';
 const allowedPhrases = [
   'not a data broker',
@@ -89,10 +124,14 @@ function lintSource(filename, source) {
     ['dist/companies/index.html', 'companies'],
     ['dist/jobs/index.html', 'jobs'],
     ['dist/faq/index.html', 'faq'],
+    ['dist/partners/index.html', 'partners'],
   ]).get(normalized);
   const text = metadataText(source.replace(/<[^>]*>/g, ' '));
   if (page) {
-    for (const required of new Set([disclosures[page], REFERRER_ONLY])) {
+    for (const required of new Set([
+      disclosures[page],
+      ...(REFERRER_ONLY_PAGES.includes(page) ? [REFERRER_ONLY] : []),
+    ])) {
       if (!text.includes(required))
         errors.push(
           `${filename}: missing required disclosure ${JSON.stringify(required)}`,
@@ -101,7 +140,9 @@ function lintSource(filename, source) {
   }
   const dataPage = source.match(/\bdata-page\s*=\s*["']([^"']+)["']/)?.[1];
   if (
-    ['home', 'track', 'companies', 'jobs'].includes(dataPage) &&
+    ['home', 'track', 'companies', 'jobs', 'partners', 'start'].includes(
+      dataPage,
+    ) &&
     !/\bhref\s*=\s*(["'])\/disclosure\/\1/.test(source)
   ) {
     errors.push(`${filename}: missing link to /disclosure/`);
@@ -110,6 +151,36 @@ function lintSource(filename, source) {
     errors.push(
       `${filename}: missing required notice ${JSON.stringify(NOTICE)}`,
     );
+  }
+  if (normalized.startsWith('dist/') && normalized.endsWith('.html')) {
+    const at = source.indexOf(PLACEHOLDER);
+    if (at !== -1)
+      errors.push(
+        `${filename}:${lineOf(source, at)}: unfilled placeholder ${JSON.stringify(PLACEHOLDER)}`,
+      );
+  }
+  if (NO_JOBS_LINK_FILES.includes(normalized)) {
+    for (const match of source.matchAll(JOBS_LINK))
+      errors.push(
+        `${filename}:${lineOf(source, match.index)}: this page must not link to /jobs/`,
+      );
+  }
+  if (normalized === 'dist/partners/index.html') {
+    for (const match of visibleText(source).matchAll(MONEY_RULE))
+      errors.push(
+        `${filename}: money figure or percentage ${JSON.stringify(match[0])} is not allowed on /partners/`,
+      );
+  }
+  if (I_VOICE_FILES.includes(normalized)) {
+    const body = visibleText(source, { options: false });
+    for (const match of body.matchAll(WE_RULE))
+      errors.push(
+        `${filename}: ${JSON.stringify(match[0])} breaks the "I" voice of this page`,
+      );
+    for (const match of body.matchAll(MALTA_RULE))
+      errors.push(
+        `${filename}: ${JSON.stringify(match[0])} may appear only in the country list of this page`,
+      );
   }
   if (
     /Syed\s+Jawad/i.test(text) &&
@@ -410,7 +481,8 @@ function selfTest() {
     const file = path.join('dist', page, 'index.html');
     for (const quote of ['"', "'"]) {
       const marker = `<body data-page=${quote}${page}${quote}>`;
-      const extras = `<a href=${quote}/disclosure/${quote}>Referral disclosure</a> ${NOTICE}`;
+      // Only /jobs/ carries the "we" notice; the other two are "I" voice pages.
+      const extras = `<a href=${quote}/disclosure/${quote}>Referral disclosure</a> ${page === 'jobs' ? NOTICE : ''}`;
       assert.deepEqual(
         lintSource(
           file,
@@ -430,6 +502,14 @@ function selfTest() {
           `${marker}${REFERRER_ONLY}${disclosures[otherPage]}${extras}`,
         ).some((error) => error.includes('missing required disclosure')),
       );
+      // The old "we/us" wording of the "I" voice lines no longer passes.
+      if (page !== 'jobs')
+        assert.ok(
+          lintSource(
+            file,
+            `${marker}${disclosures[page].replace(' me ', ' us ')}${extras}`,
+          ).some((error) => error.includes('missing required disclosure')),
+        );
       assert.deepEqual(
         lintSource(
           file,
@@ -439,7 +519,7 @@ function selfTest() {
       );
       if (page !== 'faq')
         assert.ok(
-          lintSource(file, `${marker}${disclosures[page]} ${NOTICE}`).some(
+          lintSource(file, `${marker}${disclosures[page]} Notice`).some(
             (error) => error.includes('missing link'),
           ),
         );
@@ -450,7 +530,167 @@ function selfTest() {
       ),
     );
   }
-  for (const page of ['home', 'track', 'companies', 'jobs']) {
+  // /partners/ needs its own line and the /disclosure/ link, not the short line.
+  {
+    const file = path.join('dist', 'partners', 'index.html');
+    const marker = '<body data-page="partners">';
+    const link = '<a href="/disclosure/">Referral disclosure</a>';
+    assert.deepEqual(
+      lintSource(file, `${marker}${disclosures.partners}${link}`),
+      [],
+    );
+    assert.deepEqual(
+      lintSource(
+        file,
+        `${marker}${disclosures.partners.replaceAll(' ', '\n')}${link}`,
+      ),
+      [],
+    );
+    assert.deepEqual(lintSource(file, `${marker}${REFERRER_ONLY}${link}`), [
+      `${file}: missing required disclosure ${JSON.stringify(disclosures.partners)}`,
+    ]);
+    assert.deepEqual(lintSource(file, `${marker}${disclosures.partners}`), [
+      `${file}: missing link to /disclosure/`,
+    ]);
+    // No money figures or percentages in the visible text.
+    const ok = `${marker}${disclosures.partners}${link}`;
+    for (const bad of [
+      '$500',
+      '$ 5',
+      '10%',
+      '10 %',
+      'earn &#36;50K',
+      '5&#37;',
+      '€500',
+      '£5',
+      '&euro;5'.replace('&euro;', '&#8364;'),
+      'US$50,000',
+      '$50K',
+      '€5 k',
+      '£1.5M',
+      '50 €',
+      '10 percent',
+      '10 per cent',
+      '10 Percent',
+    ])
+      assert.equal(
+        lintSource(file, `${ok}<p>${bad}</p>`).filter((error) =>
+          error.includes('money figure'),
+        ).length,
+        1,
+        bad,
+      );
+    for (const fine of [
+      '<p>Costs nothing. I reply within 2 working days.</p>',
+      '<p>30 or more staff; some buyers start at 10 to 20.</p>',
+      '<p>5 kinds of record, 3 main sectors, 2 months.</p>',
+      '<p>A percentage of nothing. Per cent is a word.</p>',
+      '<head><style>a{width:50%}</style></head>',
+      '<script>const a = `$1 50%`;</script>',
+      '<p style="width:50%" data-x="$5">Fine</p>',
+    ])
+      assert.deepEqual(lintSource(file, `${ok}${fine}`), [], fine);
+    // The same text is not checked on other pages.
+    assert.deepEqual(lintSource('dist/index.html', '<p>$500 and 10%</p>'), []);
+  }
+  // Unfilled placeholders never ship; sources may still describe them.
+  for (const file of ['dist/index.html', 'dist/guides/rag/index.html']) {
+    assert.deepEqual(
+      lintSource(file, '<main>\n<p>[TO FILL: reply time]</p></main>'),
+      [`${file}:2: unfilled placeholder "[TO FILL"`],
+    );
+    assert.deepEqual(lintSource(file, '<main>To fill in later</main>'), []);
+  }
+  assert.deepEqual(lintSource('content/fixture.md', '[TO FILL: x]'), []);
+  // The enquiry pages never link to /jobs/.
+  for (const page of ['start', 'partners', 'companies']) {
+    const file = path.join('dist', page, 'index.html');
+    const count = (html) =>
+      lintSource(file, html).filter((error) => error.includes('/jobs/')).length;
+    for (const bad of [
+      '<a href="/jobs/">x</a>',
+      "<a href='/jobs/'>x</a>",
+      '<a href="/jobs/?utm_source=x">x</a>',
+      '<a href="/jobs/#pay">x</a>',
+      '<a class="button" HREF = "/jobs/">x</a>',
+      '<a href="https://dataceam.com/jobs/">x</a>',
+      '<a href="https://www.dataceam.com/jobs/">x</a>',
+      '<a href="http://dataceam.com/jobs/?utm_source=x">x</a>',
+      "<a href='https://www.dataceam.com/jobs/#pay'>x</a>",
+    ])
+      assert.equal(count(bad), 1, bad);
+    assert.equal(count('<a href="/jobs/">x</a>\n<a href="/jobs/#a">y</a>'), 2);
+    for (const fine of [
+      '<a href="/start/?src=site">x</a>',
+      '<a href="/companies/">x</a>',
+      '<p>The AI jobs page (/jobs/) has no forms.</p>',
+      '<a href="https://example.com/jobs/">x</a>',
+      '<a href="https://dataceam.com/jobs-guide/">x</a>',
+    ])
+      assert.equal(count(fine), 0, fine);
+  }
+  assert.deepEqual(
+    lintSource('dist/faq/index.html', '<a href="/jobs/">x</a>').filter(
+      (error) => error.includes('must not link'),
+    ),
+    [],
+  );
+  // "I" voice pages: no "we" wording and no location in the visible body.
+  for (const page of ['start', 'partners', 'companies', 'faq']) {
+    const file = path.join('dist', page, 'index.html');
+    const count = (html, needle) =>
+      lintSource(file, html).filter((error) => error.includes(needle)).length;
+    for (const bad of [
+      'We reply',
+      'we reply',
+      "we're here",
+      'we&#39;ll reply',
+      'we’ve seen',
+      'email us today',
+      'Tell us.',
+      'our guides',
+      'it is ours',
+      'made in the US',
+    ])
+      assert.equal(count(`<main><p>${bad}</p></main>`, '"I" voice'), 1, bad);
+    assert.equal(count('<p>We said our piece to us.</p>', '"I" voice'), 3);
+    for (const fine of [
+      '<p>I reply to every enquiry myself. Trust, focus, house, tour, web.</p>',
+      '<p>The buyer uses its own checks. Status: used. Owen, sour, wed.</p>',
+      '<select><option value="US">United States</option><option>us</option></select>',
+      '<head><meta name="description" content="We and our and us"></head>',
+      '<script type="application/ld+json">{"text":"we tell us"}</script>',
+      '<style>.we::before{content:"our"}</style>',
+      '<a href="/start/?src=us" aria-label="our form" data-we="we">Form</a>',
+    ])
+      assert.equal(count(fine, '"I" voice'), 0, fine);
+    for (const bad of ['Based in Malta.', 'MALTA', 'a Malta-based service'])
+      assert.equal(count(`<p>${bad}</p>`, 'country list'), 1, bad);
+    for (const fine of [
+      '<select><option value="MT">Malta</option></select>',
+      '<select><option\n value="MT" selected>Malta</option></select>',
+      '<head><title>Malta</title></head><script>const c = "Malta";</script>',
+      '<p>Maltase is an enzyme.</p>',
+    ])
+      assert.equal(count(fine, 'country list'), 0, fine);
+  }
+  // Other pages keep "we" and may mention the location where the rules allow.
+  for (const file of ['dist/jobs/index.html', 'dist/privacy/index.html'])
+    assert.deepEqual(
+      lintSource(file, '<p>We are in Malta. Email us.</p>').filter(
+        (error) =>
+          error.includes('"I" voice') || error.includes('country list'),
+      ),
+      [],
+    );
+  for (const page of [
+    'home',
+    'track',
+    'companies',
+    'jobs',
+    'partners',
+    'start',
+  ]) {
     const file = path.join('dist', 'fixture.html');
     const marker = `<body data-page="${page}">`;
     const needsNotice = ['home', 'jobs'].includes(page);

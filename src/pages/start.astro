@@ -1,0 +1,238 @@
+---
+import { frontmatter } from '../../content/start.md';
+import Base from '../layouts/Base.astro';
+import {
+  defaultSource,
+  fieldsByPath,
+  pathLabels,
+  pathLegends,
+  pathQuestion,
+  paths,
+  type FieldDef,
+} from '../config/enquiry';
+import { site } from '../config/site';
+import '../styles/enquiry.css';
+
+const { title, description } = frontmatter;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
+
+const describedBy = (field: FieldDef) =>
+  [field.hint && `${field.key}-hint`, `${field.key}-error`]
+    .filter(Boolean)
+    .join(' ');
+---
+
+<Base page="start" chrome="slim" title={title} description={description}>
+  <section class="hero enquiry" aria-labelledby="start-heading">
+    <div class="shell">
+      <div class="hero-copy enquiry-column">
+        <h1 id="start-heading">
+          Tell me a little, and I'll tell you if there's a fit
+        </h1>
+        <p class="lead">
+          AI companies pay to license the records that businesses build up over
+          years. Answer a few questions and I'll reply personally. It's free,
+          and no data changes hands.
+        </p>
+
+        <form
+          class="enquiry-form"
+          method="post"
+          action="/api/enquiry/"
+          data-enquiry-form
+        >
+          <input type="hidden" name="source" value={defaultSource} />
+
+          <fieldset
+            class="field field-group"
+            role="radiogroup"
+            data-field="path"
+            aria-describedby="path-error"
+          >
+            <legend>{pathQuestion}</legend>
+            {paths.map((path) => (
+              <label class="choice choice-card" for={`path-${path}`}>
+                <input
+                  type="radio"
+                  id={`path-${path}`}
+                  name="path"
+                  value={path}
+                />
+                <span>{pathLabels[path]}</span>
+              </label>
+            ))}
+            <p class="field-error" id="path-error" hidden></p>
+          </fieldset>
+
+          <noscript>
+            <p class="note">
+              Fill in only the group that fits you: "{pathLegends.company}" or "
+              {pathLegends.partner}".
+            </p>
+          </noscript>
+
+          {paths.map((path) => (
+            <fieldset class="path-group" data-path-group={path}>
+              <legend>{pathLegends[path]}</legend>
+              {fieldsByPath[path].map((field) => {
+                const { key, label, hint } = field;
+                const optional = !field.required && ' (optional)';
+                const hintLine = hint && (
+                  <p class="field-hint" id={`${key}-hint`}>
+                    {hint}
+                  </p>
+                );
+                const errorLine = (
+                  <p class="field-error" id={`${key}-error`} hidden />
+                );
+
+                if (field.type === 'radio' || field.type === 'checkboxes')
+                  return (
+                    <fieldset
+                      class="field field-group"
+                      role={field.type === 'radio' ? 'radiogroup' : 'group'}
+                      data-field={key}
+                      aria-describedby={describedBy(field)}
+                    >
+                      <legend>{label}</legend>
+                      {hintLine}
+                      {field.options?.map((option, index) => (
+                        <label class="choice" for={`${key}-${index}`}>
+                          <input
+                            type={field.type === 'radio' ? 'radio' : 'checkbox'}
+                            id={`${key}-${index}`}
+                            name={key}
+                            value={option}
+                          />
+                          <span>{option}</span>
+                        </label>
+                      ))}
+                      {errorLine}
+                    </fieldset>
+                  );
+
+                if (field.type === 'consent')
+                  return (
+                    <div class="field field-consent" data-field={key}>
+                      <label class="choice" for={key}>
+                        <input
+                          type="checkbox"
+                          id={key}
+                          name={key}
+                          value="yes"
+                          aria-describedby={describedBy(field)}
+                        />
+                        <span>{label}</span>
+                      </label>
+                      {errorLine}
+                    </div>
+                  );
+
+                return (
+                  <div class="field" data-field={key}>
+                    <label for={key}>
+                      {label}
+                      {optional}
+                    </label>
+                    {hintLine}
+                    {field.type === 'select' ? (
+                      <select
+                        id={key}
+                        name={key}
+                        autocomplete={field.autocomplete}
+                        aria-describedby={describedBy(field)}
+                      >
+                        <option value="">Please choose one</option>
+                        {field.options?.map((option) => (
+                          <option value={option}>{option}</option>
+                        ))}
+                      </select>
+                    ) : field.type === 'textarea' ? (
+                      <textarea
+                        id={key}
+                        name={key}
+                        rows="4"
+                        maxlength={field.max}
+                        aria-describedby={describedBy(field)}
+                      />
+                    ) : (
+                      <input
+                        type={field.type === 'email' ? 'email' : 'text'}
+                        id={key}
+                        name={key}
+                        maxlength={field.max}
+                        autocomplete={field.autocomplete}
+                        inputmode={field.inputmode}
+                        autocapitalize={field.noCapitals ? 'none' : undefined}
+                        spellcheck={
+                          field.noCapitals || field.type === 'email'
+                            ? 'false'
+                            : undefined
+                        }
+                        aria-describedby={describedBy(field)}
+                      />
+                    )}
+                    {errorLine}
+                  </div>
+                );
+              })}
+            </fieldset>
+          ))}
+
+          <div class="trap" aria-hidden="true">
+            <label for="hp_field">Leave this field empty</label>
+            <input
+              type="text"
+              id="hp_field"
+              name="hp_field"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-end" data-form-end>
+            {turnstileSiteKey && (
+              <div class="turnstile-box">
+                <div
+                  class="cf-turnstile"
+                  data-turnstile
+                  data-sitekey={turnstileSiteKey}
+                />
+                <noscript>
+                  <p class="note">
+                    The spam check on this form needs JavaScript. If it's
+                    switched off, please email{' '}
+                    <a href={`mailto:${site.email}`}>{site.email}</a> instead.
+                  </p>
+                </noscript>
+              </div>
+            )}
+            <p class="form-status" aria-live="polite" data-form-status></p>
+            <button class="button button-primary" type="submit">
+              Send
+            </button>
+            <p class="note">
+              I use what you send only to reply to you. See the{' '}
+              <a href="/privacy/">privacy policy</a> and the{' '}
+              <a href="/disclosure/">referral disclosure</a>.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  {turnstileSiteKey && (
+    <script
+      is:inline
+      async
+      defer
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+    />
+  )}
+</Base>
+
+<script>
+  import { initEnquiryForm } from '../scripts/enquiry-form';
+
+  initEnquiryForm();
+</script>

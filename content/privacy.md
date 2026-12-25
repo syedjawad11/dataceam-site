@@ -1,14 +1,14 @@
 ---
 page: privacy
-status: APPROVED to ship by Jawad 2026-11-14 (T-017) (not legal advice)
+status: DRAFT (T-033, 2026-12-25) — enquiry form sections added. NEEDS JAWAD'S REVIEW before it goes live. Not legal advice.
 title: "Privacy policy — Dataceam"
-description: "How dataceam.com handles your information. Dataceam is a referrer only, run independently by Syed Jawad. No résumés or candidate details are collected."
-lastUpdated: "14 November 2026"
+description: "How dataceam.com handles your information. Dataceam is a referrer only, run independently by Syed Jawad. No résumés or candidate details are collected. The enquiry form collects only what you type into it."
+lastUpdated: "25 December 2026"
 ---
 
 # Privacy policy
 
-Last updated: 14 November 2026
+Last updated: 25 December 2026
 
 ## Who runs this site
 
@@ -16,7 +16,7 @@ dataceam.com is run by Syed Jawad, an individual based in Malta, trading as Data
 
 ## What Dataceam does
 
-Dataceam is a referrer only. I introduce companies that hold business records to AI-data buyers, and I point experts to open roles on AI-training platforms. I'm not a party to any deal or contract between you and them.
+Dataceam is a referrer only. I introduce companies that hold business records to AI-data buyers, I send people who want to refer companies the details of a buyer's referral programme, and I point experts to open roles on AI-training platforms. I'm not a party to any deal or contract between you and them.
 
 ## What I don't do
 
@@ -34,11 +34,18 @@ Any deal is agreed directly between the buyer and the seller, and any work is ag
 
 ## What I collect
 
+- **The enquiry form, company path.** Your name, role and work email; the company's name, website, country, industry, largest staff size, status, years of records, where its records are and who owns them; your Instagram handle and a note, if you add them. I use these to judge whether a buyer's published criteria are likely to fit, and to reply to you.
+- **The enquiry form, partner path.** Your name, email and country; the industries where you know company owners; roughly how many companies you could approach; whether you have one in mind; your Instagram handle and a note, if you add them. I use these to reply with how the referral programme works and a sign-up link.
+- **With every form entry.** The date, which path you chose, and a short source label that says which link brought you to the form (for example "ig" for Instagram). The form never asks for files, data samples, revenue figures, phone numbers or passwords. Please don't put them in the note.
 - **Emails you send me.** Your name, your email address and what you tell me. I use them only to reply and, if you ask, to arrange an introduction.
 - **Website analytics.** I may use Cloudflare Web Analytics. It sets no cookies and doesn't identify you. It records only aggregate figures, such as page views, referrers and country.
 - **Server logs.** My hosting provider, Cloudflare, automatically records standard request information (such as IP address, time, browser type and the page requested) to keep the site secure and online.
 
-This site sets no cookies.
+## Where form entries are kept
+
+When you send the form, the entry goes through Cloudflare, which hosts this site, to my Google Workspace account. There it is saved as a row in a private Google Sheet and sent to me as an email. Only I have access to them. The form is protected from spam by Cloudflare Turnstile, which checks signals from your browser (such as its IP address and settings) to tell people from bots, under Cloudflare's own privacy policy. No automatic email is sent to you: I reply myself.
+
+This site sets no advertising or tracking cookies. On the form page, Cloudflare Turnstile may set a cookie that is strictly needed for its spam check.
 
 ## Referral links
 
@@ -46,20 +53,23 @@ Some links on this site are referral links. When you click one, you go to the bu
 
 ## Who I share data with
 
-- The services that run this site and my email: Cloudflare and Google Workspace.
-- An AI-data buyer, only with your agreement, when you've asked to be introduced. I share just your contact details and what you've agreed I can pass on.
+- The services that run this site, the form and my email: Cloudflare (hosting and the spam check) and Google Workspace (Gmail and Google Sheets).
+- An AI-data buyer, only with your agreement, when you've asked to be introduced. Before that I tell you which buyer it is. I share just your contact details and what you've agreed I can pass on. Sending the form does not pass anything to a buyer.
+- If you want to refer companies, I send you a sign-up link. You give your details to the programme yourself; I don't pass them on.
 
 Some of these services may process data outside the EU and EEA. Where they do, they rely on appropriate safeguards, such as the European Commission's standard contractual clauses or adequacy decisions.
 
 ## Why I'm allowed to use it
 
-- Replying to your emails and arranging an introduction you've asked for: steps you've asked me to take, and my legitimate interest in answering enquiries.
+- Replying to your form entry or your emails and arranging an introduction you've asked for: steps you've asked me to take, and my legitimate interest in answering enquiries.
+- Contacting you after you send the form: your consent, given with the tick box on the form. You can withdraw it at any time by emailing me.
+- The form's spam check: my legitimate interest in keeping the form free of abuse.
 - Analytics and server logs: my legitimate interest in keeping the site secure and understanding how it's used, in aggregate.
 - Passing your details to a buyer: your consent, which you can withdraw at any time before the introduction.
 
 ## How long I keep it
 
-I keep emails only as long as I need them to reply and follow up on an introduction, and no longer than 12 months after our last exchange unless an introduction is still in progress. Ask at any time and I'll delete them.
+I keep form entries and emails only as long as I need them to reply and follow up on an introduction, and no longer than 12 months after our last exchange unless an introduction is still in progress. Ask at any time and I'll delete them: email [hello@dataceam.com](mailto:hello@dataceam.com) from the address you used, and I'll remove your row and our emails and confirm when it's done.
 
 ## Your rights
 

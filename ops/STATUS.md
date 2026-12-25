@@ -1,6 +1,6 @@
 # Project status — dataceam.com
 
-Last updated: 2026-11-25
+Last updated: 2026-12-25
 
 ## Live
 - https://dataceam.com: Cloudflare Pages project `dataceam-site`, built from `main` via the GitHub integration.
@@ -19,7 +19,7 @@ Last updated: 2026-11-25
 | Design | Blue / grey / black palette: near-black header, hero, CTA and footer; blue `#2563EB` primary; grey alternating bands |
 
 ## Decisions (from Jawad)
-- **No calls.** Email is the only contact method. No Cal.com and no booking anywhere.
+- **No calls.** Contact is the enquiry form at `/start/` (T-033) or email. No Cal.com and no booking anywhere.
 - Go live with visible `[TO FILL: …]` placeholders. Jawad will supply the details one by one.
 - Visual direction: blue / grey / black, modern SaaS look. Never name or copy any buyer's brand.
 
@@ -55,12 +55,21 @@ Brief: `ops/REDESIGN-2026-11.md` (approved by Jawad, 2026-11-21). Tasks T-019 to
 - Failed articles are parked in `ops/guides/parked.json`; after 2 attempts a guide is skipped until its entry is removed.
 - Codex/CC: run `npm install` through npm 10 (`npx npm@10.9 install`) so the lockfile works on Cloudflare and in the cloud routine.
 
+## T-033 (2026-12-25): enquiry form and partners page, in review
+Brief: `claude-code-brief-form-and-pages.md` (Jawad's file, not committed). Spec: `ops/TASKS.md` T-033.
+- `/start/`: one form, two paths (company, partner). `?src=` is stored as the source (`site`, `ig`, `x`, `fb`); `?path=company|partner` preselects the path. The link for the Instagram bio is `https://dataceam.com/start/?src=ig`.
+- Entries: Cloudflare Pages Function `functions/api/enquiry.ts` → Google Apps Script (`ops/forms/apps-script.gs`) → Google Sheet row + email to hello@. Jawad's setup steps: `ops/forms/SETUP.md`. Until the four Pages variables are set the form shows a "please email" error and stores nothing.
+- `/partners/` is new. `/start/`, `/partners/` and `/companies/` use a slim header and footer and the "I" voice (so does the FAQ), with no name and no location (Jawad, 2026-12-25).
+- Reply time 2 working days; entries kept at most 12 months (Jawad, 2026-12-25).
+- `content/privacy.md` is a DRAFT that needs Jawad's review before merge.
+- After go-live: Jawad submits `https://dataceam.com/sitemap-index.xml` in Google Search Console.
+
 ## Waiting on Jawad (all placeholders on the live site)
 - [x] Contact email: `hello@dataceam.com` (Google Workspace), filled in T-012 (2026-11-08)
 - [x] Full name: Syed Jawad, Malta (T-017; Person JSON-LD added). Photo and longer bio still optional.
 - [x] X handle — @dataceam (T-014)
 - [ ] Who qualifies: company size, years of records
-- [ ] Reply time and intro timing (FAQ "How long does it take?")
+- [x] Reply time: 2 working days; the intro-timing sentence is removed (T-033)
 - [x] Privacy — rewritten without personal details; intro-only role and buyer–seller disclaimer (T-014)
 - [x] Email provider: Google Workspace (2026-11-08). Still open: whether cold outreach uses a secondary domain. Phase 2 DNS (MX/SPF/DKIM/DMARC) is next and needs approval.
 - [ ] Cloudflare Web Analytics token: set `PUBLIC_CF_BEACON_TOKEN` in the Pages env vars to turn the beacon on

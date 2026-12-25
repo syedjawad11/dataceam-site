@@ -1,0 +1,182 @@
+---
+import { frontmatter } from '../../content/partners.md';
+import Base from '../layouts/Base.astro';
+import EmailCta from '../components/EmailCta.astro';
+import { criteria } from '../lib/company-fit';
+
+const { title, description } = frontmatter;
+const formHref = '/start/?src=site&path=partner';
+
+const steps = [
+  [
+    'You sign up to a referral programme.',
+    "I send you a sign-up link after you fill in the form. You see the programme's full terms before you join.",
+  ],
+  [
+    'You introduce companies you know.',
+    'Owners you have a real relationship with, and only with their OK.',
+  ],
+  [
+    'The buyer reviews the company and decides.',
+    'The buyer runs its own checks. Any agreement is between the company and the buyer.',
+  ],
+  [
+    'If the company signs and delivers, the buyer pays you a referral reward.',
+    "The reward is set and paid under the programme's own terms.",
+  ],
+];
+
+const facts = [
+  [
+    'Joining costs nothing, ever.',
+    'You never pay to join a programme or to introduce a company.',
+  ],
+  [
+    'Nothing here is a promise of income.',
+    'Most introductions do not become deals, and the buyer alone decides.',
+  ],
+  [
+    'You see the terms first.',
+    "You read the programme's full terms before you sign up.",
+  ],
+  [
+    'The company pays nothing.',
+    'Any reward comes from the buyer, not from the company you introduce.',
+  ],
+];
+---
+
+<Base page="partners" chrome="slim" title={title} description={description}>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="shell">
+      <div class="hero-copy">
+        <p class="badge">Independent referrer</p>
+        <h1 id="hero-heading">
+          Know a business owner? Introduce them, and get paid if they sign
+        </h1>
+        <p class="lead">
+          Some AI-data buyers run referral programmes for people who introduce
+          companies with years of business records. If you know owners
+          personally, tell me a little about yourself and I'll send you the
+          details.
+        </p>
+        <div class="button-row">
+          <a class="button button-primary" href={formHref}>
+            Tell me about yourself
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-it-works">
+    <div class="shell stack">
+      <div class="section-head">
+        <h2 id="how-it-works">How it works</h2>
+      </div>
+      <ol class="steps steps-4" role="list">
+        {steps.map(([lead, text]) => (
+          <li>
+            <strong>{lead}</strong>
+            {text}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="who-it-suits">
+    <div class="shell stack">
+      <div class="section-head">
+        <p class="kicker">Who it suits</p>
+        <h2 id="who-it-suits">People with real relationships to owners</h2>
+        <p>
+          Consultants, brokers, advisers, agency owners, founders, investors and
+          liquidators. Referring works when the owner already knows and trusts
+          you. It doesn't work as cold outreach to strangers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="good-company">
+    <div class="shell split">
+      <div class="section-head">
+        <p class="kicker">What a good company looks like</p>
+        <h2 id="good-company">A likely fit</h2>
+        <p>
+          <a href="/companies/">What buyers look for, in full</a>
+        </p>
+      </div>
+      <ul class="checklist" role="list">
+        {criteria.map(([label, text]) => (
+          <li>
+            <strong>{label}</strong> {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="plain-facts">
+    <div class="shell split">
+      <div class="section-head">
+        <h2 id="plain-facts">Plain facts</h2>
+      </div>
+      <ul class="checklist" role="list">
+        {facts.map(([label, text]) => (
+          <li>
+            <strong>{label}</strong> {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-paid">
+    <div class="shell split">
+      <div class="section-head">
+        <p class="kicker">How I'm paid</p>
+        <h2 id="how-paid">An independent referrer</h2>
+      </div>
+      <div class="stack">
+        <p>
+          I'm not employed by any buyer or programme, I don't speak or sign for
+          them, and I can't promise you anything on their behalf.
+        </p>
+        <p class="disclosure">
+          If you join a programme through my link and a company you introduce
+          signs, the programme may pay me a bonus. It is paid by the programme
+          and is not taken from your reward.
+        </p>
+        <p>
+          <a href="/disclosure/">Referral disclosure</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="contact"
+    class="band"
+    aria-labelledby="contact-heading"
+    tabindex="-1"
+  >
+    <div class="shell stack">
+      <div class="section-head">
+        <h2 id="contact-heading">Tell me about yourself</h2>
+        <p class="lead">
+          A few questions about you and the industries you know. I'll reply
+          within 2 working days with how the referral programme works and a
+          sign-up link.
+        </p>
+      </div>
+      <EmailCta
+        label="Tell me about yourself"
+        href={formHref}
+        noteId="contact-email-note"
+        prominent
+      />
+    </div>
+  </section>
+</Base>

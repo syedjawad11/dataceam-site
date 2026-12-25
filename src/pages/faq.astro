@@ -1,7 +1,6 @@
 ---
 import { frontmatter, rawContent } from '../../content/faq.md';
 import Base from '../layouts/Base.astro';
-import { site } from '../config/site';
 
 const [heading, ...sections] = rawContent().trim().split(/^## /m);
 const questions = sections.map((section) => {
@@ -10,8 +9,6 @@ const questions = sections.map((section) => {
 
   return {
     question,
-    emailParts:
-      question === 'How do I start?' ? answer.split(site.email) : undefined,
     blocks: answer.split(/\n\s*\n/).map((block) => ({
       isList: block.startsWith('- '),
       items: block.startsWith('- ')
@@ -21,7 +18,10 @@ const questions = sections.map((section) => {
     plainText: answer.replace(/^- /gm, ''),
   };
 });
-const placeholderParts = (text: string) => text.split(/(\[TO FILL: [^\]]+\])/g);
+// The copy names the form by its path; that text becomes the link to it.
+const formPath = '/start/';
+const formHref = '/start/?src=site';
+const formParts = (text: string) => text.split(/(\/start\/)/g);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -48,44 +48,24 @@ const jsonLd = {
     platform may pay me a referral fee. It costs you nothing.
   </p>
   <div class="faq-list">
-    {questions.map(({ question, emailParts, blocks }) => (
+    {questions.map(({ question, blocks }) => (
       <details>
         <summary>{question}</summary>
         <div class="faq-answer">
-          {emailParts ? (
-            <p>
-              {emailParts[0]}
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-              {emailParts[1]}
-            </p>
-          ) : (
-            blocks.map(({ isList, items }) =>
-              isList ? (
-                <ul>
-                  {items.map((item) => (
-                    <li>
-                      {placeholderParts(item).map((part) =>
-                        part.startsWith('[TO FILL:') ? (
-                          <span class="placeholder">{part}</span>
-                        ) : (
-                          part
-                        ),
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>
-                  {placeholderParts(items[0]).map((part) =>
-                    part.startsWith('[TO FILL:') ? (
-                      <span class="placeholder">{part}</span>
-                    ) : (
-                      part
-                    ),
-                  )}
-                </p>
-              ),
-            )
+          {blocks.map(({ isList, items }) =>
+            isList ? (
+              <ul>
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>
+                {formParts(items[0]).map((part) =>
+                  part === formPath ? <a href={formHref}>{part}</a> : part,
+                )}
+              </p>
+            ),
           )}
         </div>
       </details>
