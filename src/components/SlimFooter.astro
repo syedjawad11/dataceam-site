@@ -1,0 +1,25 @@
+---
+import { site } from '../config/site';
+const year = new Date().getUTCFullYear();
+const links = [
+  ['FAQ', '/faq/'],
+  ['Privacy', '/privacy/'],
+  ['Referral disclosure', '/disclosure/'],
+  [site.email, `mailto:${site.email}`],
+];
+---
+
+<footer class="site-footer">
+  <div class="shell footer-content footer-slim">
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        {links.map(([label, href]) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p>© {year} Dataceam</p>
+  </div>
+</footer>

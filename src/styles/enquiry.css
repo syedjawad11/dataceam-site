@@ -1,0 +1,188 @@
+/* Enquiry form on /start/. Loaded by that page only. */
+
+.enquiry-column {
+  max-width: 40rem;
+}
+
+.enquiry-form {
+  display: grid;
+  gap: 1.75rem;
+  margin-block-start: 2.25rem;
+}
+
+.enquiry-form [hidden] {
+  display: none !important;
+}
+
+.enquiry-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.enquiry-form .path-group {
+  display: grid;
+  gap: 1.5rem;
+  padding-block-start: 1.75rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.enquiry-form .path-group > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.enquiry-form .field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.enquiry-form .field > label,
+.enquiry-form .field-group > legend {
+  padding: 0;
+  color: var(--color-ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* A floated legend takes part in the fieldset's grid like any other child. */
+.enquiry-form .field-group > legend {
+  float: left;
+  width: 100%;
+}
+
+.enquiry-form .field-hint {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.enquiry-form .field-error,
+.enquiry-form .form-status {
+  color: #b42318;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.enquiry-form .form-status:empty {
+  display: none;
+}
+
+.enquiry-form input[type='text'],
+.enquiry-form input[type='email'],
+.enquiry-form select,
+.enquiry-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--color-rule-strong);
+  border-radius: 10px;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  font: inherit;
+  font-size: max(16px, 1rem);
+  line-height: 1.4;
+}
+
+.enquiry-form textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.enquiry-form [aria-invalid='true']:is(input, select, textarea) {
+  border-color: #b42318;
+}
+
+.enquiry-form label.choice {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.7rem;
+  padding-block: 0.35rem;
+  color: var(--color-body);
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.enquiry-form .choice input {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  accent-color: var(--color-signal);
+  cursor: pointer;
+}
+
+.enquiry-form label.choice-card {
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--color-rule-strong);
+  border-radius: 10px;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font-weight: 600;
+}
+
+.enquiry-form .choice-card:has(input:checked) {
+  border-color: var(--color-signal);
+  background: var(--color-surface-tint);
+}
+
+.enquiry-form .field-consent .choice {
+  align-items: flex-start;
+}
+
+.enquiry-form .field-consent .choice input {
+  margin-block-start: 0.1rem;
+}
+
+.enquiry-form .form-end {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.enquiry-form .form-end .button {
+  min-width: 9rem;
+  cursor: pointer;
+}
+
+.enquiry-form .form-end .button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Trap field for bots: off-screen, still in the page. */
+.enquiry-form .trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.enquiry-thanks {
+  margin-block-start: 2.25rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--color-rule);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.enquiry-thanks > * + * {
+  margin-block-start: 0.75rem;
+}
+
+.enquiry-thanks:focus-visible {
+  outline-offset: 4px;
+}

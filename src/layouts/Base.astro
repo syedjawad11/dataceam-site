@@ -2,15 +2,20 @@
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Seo, { type Props as SeoProps } from '../components/Seo.astro';
+import SlimFooter from '../components/SlimFooter.astro';
+import SlimHeader from '../components/SlimHeader.astro';
 import '../styles/global.css';
 
 type Props = SeoProps & {
   page?: string;
+  /** 'slim' swaps the main header and footer for the short enquiry ones. */
+  chrome?: 'slim';
   /** Set false to keep analytics off a page. */
   analytics?: boolean;
 };
 
-const { page, analytics = true, ...seoProps } = Astro.props;
+const { page, chrome, analytics = true, ...seoProps } = Astro.props;
+const fullWidthPages = ['home', 'companies', 'jobs', 'partners', 'start'];
 const beaconToken = analytics
   ? import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim()
   : undefined;
@@ -36,11 +41,11 @@ const beaconToken = analytics
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    <Header />
+    {chrome === 'slim' ? <SlimHeader /> : <Header />}
     <main
       id="main"
       class={
-        page === 'home' || page === 'companies' || page === 'jobs'
+        page && fullWidthPages.includes(page)
           ? 'page-main'
           : page === 'insights' || page === 'article'
             ? 'shell insights-main'
@@ -50,7 +55,7 @@ const beaconToken = analytics
     >
       <slot />
     </main>
-    <Footer />
+    {chrome === 'slim' ? <SlimFooter /> : <Footer />}
     {beaconToken && (
       <script
         is:inline

@@ -1,19 +1,19 @@
 ---
 page: faq
-status: DRAFT v3 — "we" voice and new disclosure line (T-021, 2026-11-21), for Jawad's approval in the PR
+status: DRAFT v4 — "I" voice, form at /start/, partner questions (T-033, 2026-12-25), for Jawad's approval in the PR
 title: "FAQ — Dataceam"
-description: "What Dataceam does and doesn't do, what data counts, who pays, how closed companies take part, and how our AI-training work referrals work."
+description: "What Dataceam does and doesn't do, what data counts, who pays, how closed companies take part, how referring a company works, and how to start."
 ---
 
 # Frequently asked questions
 
 ## What does Dataceam actually do?
 
-Dataceam is a referrer only. We introduce companies to AI-data buyers, and point people to roles on AI-training platforms. We don't buy, store, clean or sell data, we don't hire anyone, and we're not a party to any deal. Our guides, career tracks and repo guides are free, and nobody pays us to include anything in them.
+Dataceam is a referrer only. I introduce companies to AI-data buyers, and point people to roles on AI-training platforms. I don't buy, store, clean or sell data, I don't hire anyone, and I'm not a party to any deal. The guides, career tracks and repo guides are free, and nobody pays to be included in them.
 
 ## Who are you?
 
-Dataceam is run independently. We're not employed by any buyer or platform, and we can't sign or promise anything on their behalf. Our Referral disclosure page says who makes the referrals and how they're paid.
+Dataceam is run independently. I'm not employed by any buyer or platform, and I can't sign or promise anything on their behalf. The Referral disclosure page says who makes the referrals and how they're paid.
 
 ## What data counts?
 
@@ -30,19 +30,19 @@ Older, larger and well-organised sets tend to be most useful. Whether a specific
 
 ## What about privacy and personal data?
 
-We never receive your data. If you go ahead, you agree directly with the buyer what's in scope, how personal data is removed or de-identified, who does it, and what the buyer may use the data for. Get each of those in your contract, and take your own data-protection advice. You can say no at any stage before signing.
+I never receive your company's data. If you go ahead, you agree directly with the buyer what's in scope, how personal data is removed or de-identified, who does it, and what the buyer may use the data for. Get each of those in your contract, and take your own data-protection advice. You can say no at any stage before signing.
 
 ## Who pays, and what does it cost me?
 
-Nothing. If a deal or a hire happens, the buyer or platform may pay us a referral fee. It costs you nothing. Any licence fee for your data is agreed between you and the buyer and paid to you.
+Nothing. If a deal or a hire happens, the buyer or platform may pay me a referral fee. It costs you nothing. Any licence fee for your data is agreed between you and the buyer and paid to you.
 
 ## How much is my data worth?
 
-It depends on the data: type, volume, age, quality and current buyer demand. The buyers we refer to publish ranges from around $50K to over $1M per company. That's not a promise: each buyer prices each company itself, and some sets won't be a fit. We'll tell you honestly after the first email, and we won't quote a number we can't stand behind.
+It depends on the data: type, volume, age, quality and current buyer demand. The buyers I refer to publish ranges from around $50K to over $1M per company. That's not a promise: each buyer prices each company itself, and some sets won't be a fit. I'll tell you honestly after your enquiry, and I won't quote a number I can't stand behind.
 
 ## How long does it take?
 
-We reply to every email within [TO FILL: e.g. 2 working days]. If there's a fit, the introduction usually follows within [TO FILL: e.g. 1–2 weeks]. The buyer's review, contract and data delivery take as long as the buyer and the size of the data set need.
+I reply to every enquiry within 2 working days. The buyer's review, contract and data delivery take as long as the buyer and the size of the data set need.
 
 ## Do I have to sell my company?
 
@@ -54,16 +54,24 @@ Yes. For liquidators and insolvency practitioners, a company's records can be an
 
 ## Who are the buyers?
 
-We take part in the referral programmes of a small number of AI-data buyers. We don't list them here because programmes open and close. Before any introduction we tell you exactly which buyer it is, and nothing happens without your OK.
+I take part in the referral programmes of a small number of AI-data buyers. I don't list them here because programmes open and close. Before any introduction I tell you exactly which buyer it is, and nothing happens without your OK.
+
+## What does referring a company involve?
+
+You sign up to a buyer's referral programme through a link I send you, and you introduce companies whose owners you know. The buyer reviews each company and decides. If a company signs and delivers, the buyer pays you a referral reward under the programme's own terms. Nothing here is a promise of income: most introductions do not become deals.
+
+## Does it cost anything to refer a company?
+
+No. Joining a programme costs nothing, and you see its full terms before you sign up. If you join through my link and a company you introduce signs, the programme may pay me a bonus. It is paid by the programme and is not taken from your reward.
 
 ## Do you collect my résumé?
 
-No. The AI jobs page has no forms or uploads. You open a platform's role board, create your account there and apply directly. We never see your résumé or application.
+No. The AI jobs page has no forms or uploads. You open a platform's role board, create your account there and apply directly. I never see your résumé or application.
 
 ## Does Dataceam hire for the AI-training roles?
 
-No. The roles are posted by AI-training platforms. You apply on the platform's own site, and the platform screens, hires and pays you. If you're hired through one of our links, the platform may pay us a referral bonus. It costs you nothing.
+No. The roles are posted by AI-training platforms. You apply on the platform's own site, and the platform screens, hires and pays you. If you're hired through one of my links, the platform may pay me a referral bonus. It costs you nothing.
 
 ## How do I start?
 
-Email hello@dataceam.com with a line about your company and the records you hold. Everything happens by email until you decide to go ahead.
+Fill in the short form at /start/. It takes about two minutes, and no data changes hands. I read every enquiry myself and reply by email.

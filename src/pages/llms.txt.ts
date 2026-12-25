@@ -39,6 +39,7 @@ export async function GET(context: APIContext) {
     link('FAQ', '/faq/'),
     link('AI jobs', '/jobs/'),
     link('For companies', '/companies/'),
+    link('Refer a company', '/partners/'),
     link('Referral disclosure', '/disclosure/'),
     '',
   ];

@@ -1,0 +1,40 @@
+---
+const links = [
+  { href: '/companies/', label: 'For companies' },
+  { href: '/partners/', label: 'Refer a company' },
+];
+const startHref = '/start/?src=site';
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => {
+  const target = href.split('?')[0].replace(/\/+$/, '');
+  return pathname === target || pathname.startsWith(`${target}/`);
+};
+---
+
+<header class="site-header">
+  <div class="shell header-content header-slim">
+    <a class="site-name" href="/companies/" aria-label="Dataceam">
+      dataceam<span class="wordmark-dot">.</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        {links.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+        <li class="nav-start">
+          <a
+            class="button button-primary"
+            href={startHref}
+            aria-current={isCurrent(startHref) ? 'page' : undefined}
+          >
+            Start
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
