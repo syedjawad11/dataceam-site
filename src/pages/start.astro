@@ -8,13 +8,29 @@ import {
   pathLegends,
   pathQuestion,
   paths,
+  submitLabels,
   type FieldDef,
 } from '../config/enquiry';
+import {
+  landing,
+  landingBrand,
+  landingReassurance,
+  landingSignature,
+  tabsLabel,
+} from '../config/landing';
 import { site } from '../config/site';
 import '../styles/enquiry.css';
+import '../styles/landing.css';
 
 const { title, description } = frontmatter;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
+
+const footerLinks = [
+  ['FAQ', '/faq/'],
+  ['Privacy', '/privacy/'],
+  ['Referral disclosure', '/disclosure/'],
+  [site.email, `mailto:${site.email}`],
+];
 
 const describedBy = (field: FieldDef) =>
   [field.hint && `${field.key}-hint`, `${field.key}-error`]
@@ -22,18 +38,182 @@ const describedBy = (field: FieldDef) =>
     .join(' ');
 ---
 
-<Base page="start" chrome="slim" title={title} description={description}>
-  <section class="hero enquiry" aria-labelledby="start-heading">
-    <div class="shell">
-      <div class="hero-copy enquiry-column">
-        <h1 id="start-heading">
-          Tell me a little, and I'll tell you if there's a fit
-        </h1>
-        <p class="lead">
-          AI companies pay to license the records that businesses build up over
-          years. Answer a few questions and I'll reply personally. It's free,
-          and no data changes hands.
-        </p>
+<Base page="start" chrome="landing" title={title} description={description}>
+  <header slot="header" class="lp-top">
+    <div class="shell lp-top-row">
+      <p class="lp-brand">{landingBrand}</p>
+      <p class="lp-label">
+        {paths.map((path) => (
+          <span data-landing={path}>{landing[path].tag}</span>
+        ))}
+      </p>
+    </div>
+  </header>
+
+  <script is:inline>
+    if (new URLSearchParams(location.search).get('path') === 'partner')
+      document.documentElement.dataset.path = 'partner';
+  </script>
+  <noscript>
+    <style>
+      .lp-tabs {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+  <div class="lp">
+    <section class="shell lp-hero" aria-labelledby="start-heading">
+      <div class="lp-tabs" role="group" aria-label={tabsLabel}>
+        {paths.map((path) => (
+          <button
+            type="button"
+            data-path-tab={path}
+            aria-pressed={path === 'company' ? 'true' : 'false'}
+          >
+            {landing[path].tab}
+          </button>
+        ))}
+      </div>
+      <div class="lp-hero-grid">
+        <div class="lp-hero-copy">
+          <h1 id="start-heading">
+            {paths.map((path) => (
+              <span data-landing={path}>
+                {landing[path].headline}{' '}
+                <span class="lp-accent">{landing[path].headlineAccent}</span>
+              </span>
+            ))}
+          </h1>
+          {paths.map((path) => (
+            <p class="lp-sub" data-landing={path}>
+              {landing[path].sub}
+            </p>
+          ))}
+          {paths.map((path) => (
+            <a class="lp-cta" href="#form" data-landing={path}>
+              {landing[path].cta}
+            </a>
+          ))}
+          <p class="lp-small">{landingReassurance}</p>
+        </div>
+        {paths.map((path) => (
+          <div class="lp-figure" data-landing={path}>
+            <div class="lp-figure-card">
+              <p class="lp-label">{landing[path].figureLabel}</p>
+              <p class="lp-figure-number">{landing[path].figure}</p>
+              <p class="lp-figure-note">{landing[path].figureNote}</p>
+            </div>
+            <p class="lp-pill">{landing[path].caveat}</p>
+            <p class="lp-source">
+              <span class="lp-chip">Published figure</span>
+              {landing[path].source}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {paths.map((path) => {
+      const copy = landing[path];
+      return (
+        <div class="lp-sections" data-landing={path}>
+          <section class="shell lp-section" aria-labelledby={`steps-${path}`}>
+            <p class="lp-label lp-label-signal">How it works</p>
+            <h2 id={`steps-${path}`}>
+              <span class="lp-accent">3</span> simple steps
+            </h2>
+            <ol class="lp-cards">
+              {copy.steps.map((step, index) => (
+                <li class="lp-card">
+                  <span class="lp-step-number" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="shell lp-section" aria-labelledby={`fit-${path}`}>
+            <p class="lp-label lp-label-signal">{copy.fitTag}</p>
+            <h2 id={`fit-${path}`}>{copy.fitTitle}</h2>
+            <ul class="lp-cards">
+              {copy.fit.map((check) => (
+                <li class="lp-card">
+                  <p class="lp-check">
+                    <svg
+                      aria-hidden="true"
+                      width="26"
+                      height="26"
+                      viewBox="0 0 26 26"
+                    >
+                      <circle cx="13" cy="13" r="13" fill="currentColor" />
+                      <path
+                        d="M7.5 13.5l3.6 3.6 7.4-7.6"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span class="lp-label">{check.label}</span>
+                  </p>
+                  <h3 class="lp-big">{check.big}</h3>
+                  <p>{check.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p class="lp-small">{copy.fitNote}</p>
+          </section>
+
+          <section class="shell" aria-labelledby={`facts-${path}`}>
+            <div class="lp-facts">
+              <h2 id={`facts-${path}`}>The plain facts</h2>
+              <ul class="lp-facts-grid">
+                {copy.facts.map((fact) => (
+                  <li>
+                    <h3>{fact.title}</h3>
+                    <p>{fact.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section
+            class="shell lp-section"
+            aria-labelledby={`questions-${path}`}
+          >
+            <h2 id={`questions-${path}`}>Common questions</h2>
+            <ul class="lp-cards lp-cards-wide">
+              {copy.questions.map((item) => (
+                <li class="lp-card">
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      );
+    })}
+
+    <section class="shell" aria-labelledby="form-heading">
+      <div class="lp-form-card enquiry" id="form" tabindex="-1">
+        <div class="lp-form-head">
+          <p class="lp-label lp-label-signal">Start here</p>
+          <h2 id="form-heading">
+            {paths.map((path) => (
+              <span data-landing={path}>{landing[path].formTitle}</span>
+            ))}
+          </h2>
+          {paths.map((path) => (
+            <p data-landing={path}>{landing[path].formSub}</p>
+          ))}
+        </div>
 
         <form
           class="enquiry-form"
@@ -208,19 +388,33 @@ const describedBy = (field: FieldDef) =>
               </div>
             )}
             <p class="form-status" aria-live="polite" data-form-status></p>
-            <button class="button button-primary" type="submit">
-              Send
+            <button class="button button-primary" type="submit" data-submit>
+              {submitLabels.fallback}
             </button>
             <p class="note">
-              I use what you send only to reply to you. See the{' '}
-              <a href="/privacy/">privacy policy</a> and the{' '}
+              See the <a href="/privacy/">privacy policy</a> and the{' '}
               <a href="/disclosure/">referral disclosure</a>.
             </p>
           </div>
         </form>
       </div>
+    </section>
+  </div>
+
+  <footer slot="footer" class="lp-footer">
+    <div class="shell">
+      <p class="lp-signature">{landingSignature}</p>
+      <nav aria-label="Footer">
+        <ul>
+          {footerLinks.map(([label, href]) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
-  </section>
+  </footer>
   {turnstileSiteKey && (
     <script
       is:inline

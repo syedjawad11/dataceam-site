@@ -1,6 +1,6 @@
 # Project status — dataceam.com
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## Live
 - https://dataceam.com: Cloudflare Pages project `dataceam-site`, built from `main` via the GitHub integration.
@@ -63,6 +63,14 @@ Brief: `claude-code-brief-form-and-pages.md` (Jawad's file, not committed). Spec
 - Reply time 2 working days; entries kept at most 12 months (Jawad, 2026-12-25).
 - `content/privacy.md` is a DRAFT that needs Jawad's review before merge.
 - After go-live: Jawad submits `https://dataceam.com/sitemap-index.xml` in Google Search Console.
+
+## T-034 (2026-12-26): landing page at `/start/`, in review
+Branch `claude/project-thread-ml3k02`. Spec: `ops/TASKS.md` T-034. Design: the preview Jawad approved on 2026-12-26.
+- `/start/` is now a landing page with no site menu: two buttons at the top ("I own a company", "I know a company") switch the copy and the form together. Company path shows by default; `?path=partner` opens the partner path; `?src=` works as before. Form fields, the Pages Function and the Sheet columns are unchanged.
+- Company consent tick box now reads: "By sending this form, I agree that Syed Jawad can contact me about this enquiry and share my company details with AI companies that license business data." `content/privacy.md`, `/companies/` and the FAQ say the same.
+- The privacy policy now says an automatic confirmation email "may" be sent (and up to three partner follow-ups). The emails themselves are not built yet. When they go live, change the thank-you text in `src/config/enquiry.ts` to the "I've just emailed you, check spam" wording.
+- **The live form does not deliver yet.** On 2026-12-26 the Pages project had none of the four variables from `ops/forms/SETUP.md` (only `NODE_VERSION`), in Production or Preview, so every entry gets "Sorry, that didn't send". Jawad's steps 1 to 3 in that file are still to do.
+- Open with Jawad: whether the signature keeps "Authorized Channel Partner", whether the "Referral disclosure" link stays, and the source for the "$4 million" and "$50,000+" figures (taken from the approved preview, not re-checked here).
 
 ## Waiting on Jawad (all placeholders on the live site)
 - [x] Contact email: `hello@dataceam.com` (Google Workspace), filled in T-012 (2026-11-08)

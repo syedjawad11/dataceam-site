@@ -1,0 +1,445 @@
+/* Landing page at /start/ (T-034). Loaded by that page only. */
+
+body[data-page='start'] {
+  --lp-ink: #0b1533;
+  --lp-body: #2c3760;
+  --lp-muted: #44507a;
+  --lp-signal: #1d4ed8;
+  --lp-page: #f2f5fe;
+  --lp-rule: #d5def7;
+  --lp-mono:
+    ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  color: var(--lp-body);
+  background: var(--lp-page);
+}
+
+/* One path's copy at a time. The path is set on <html> by the page script. */
+html[data-path='partner'] [data-landing='company'],
+html:not([data-path='partner']) [data-landing='partner'] {
+  display: none !important;
+}
+
+.lp,
+.lp-top,
+.lp-footer {
+  color: var(--lp-body);
+}
+
+.lp {
+  display: grid;
+  gap: clamp(2.75rem, 6vw, 3.5rem);
+  padding-block: 1.25rem clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.lp-sections {
+  display: grid;
+  gap: clamp(2.75rem, 6vw, 3.5rem);
+}
+
+.lp :is(h1, h2, h3),
+.lp-footer .lp-signature {
+  color: var(--lp-ink);
+}
+
+.lp-label {
+  color: var(--lp-muted);
+  font-family: var(--lp-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.lp-label-signal,
+.lp-accent {
+  color: var(--lp-signal);
+}
+
+.lp-small {
+  color: var(--lp-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Top strip ---------- */
+
+.lp-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding-block-start: 1.25rem;
+}
+
+.lp-brand {
+  padding-block-start: 0.5rem;
+  border-top: 3px solid var(--lp-signal);
+  color: var(--lp-ink);
+  font-family: var(--lp-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hero ---------- */
+
+.lp-hero {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.lp-tabs {
+  display: grid;
+  width: 100%;
+  max-width: 24rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--lp-rule);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.lp-tabs button {
+  min-height: 46px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 11px;
+  color: var(--lp-ink);
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.lp-tabs button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--lp-signal);
+}
+
+.lp-hero-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
+.lp-hero-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 24rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.lp h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 5.4vw, 3.45rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.lp-sub {
+  max-width: 32rem;
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+
+.lp-cta {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  padding: 0 1.65rem;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--lp-signal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lp-cta:hover {
+  color: #fff;
+  background: #1e40af;
+}
+
+.lp-figure {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 19rem;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lp-figure-card {
+  padding: 1.4rem 1.55rem;
+  border: 2px solid var(--lp-signal);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgb(29 78 216 / 12%);
+}
+
+.lp-figure-number {
+  color: var(--lp-signal);
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 8vw, 4.45rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-figure-note {
+  color: var(--lp-ink);
+  font-weight: 600;
+}
+
+.lp-pill {
+  align-self: flex-start;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--lp-rule);
+  border-radius: 999px;
+  color: var(--lp-ink);
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lp-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--lp-muted);
+  font-size: 0.85rem;
+}
+
+.lp-chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--lp-signal);
+  font-family: var(--lp-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Sections ---------- */
+
+.lp-section {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.lp h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.lp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-cards-wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+}
+
+.lp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.3rem;
+  border: 1px solid var(--lp-rule);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.lp-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lp-card p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.lp-step-number {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--lp-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.lp-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--lp-signal);
+}
+
+.lp-card h3.lp-big {
+  color: var(--lp-signal);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.lp-facts {
+  display: grid;
+  gap: 1.35rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 24px;
+  color: #d3dcf7;
+  background: var(--lp-ink);
+}
+
+.lp .lp-facts :is(h2, h3) {
+  color: #fff;
+}
+
+.lp-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-facts-grid li {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding-block-start: 0.85rem;
+  border-top: 2px solid #5b8cff;
+}
+
+.lp-facts-grid h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lp-facts-grid p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ---------- Form card ---------- */
+
+.lp-form-card {
+  padding: clamp(1.35rem, 4vw, 2.5rem);
+  border: 2px solid var(--lp-signal);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgb(29 78 216 / 10%);
+  scroll-margin-block-start: 1rem;
+}
+
+.lp-form-card:focus {
+  outline: none;
+}
+
+.lp-form-head {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lp-form-card .enquiry-form {
+  margin-block-start: 1.75rem;
+}
+
+@media (min-width: 48rem) {
+  .lp-form-card .path-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .lp-form-card .path-group > :is(legend, .field-group, .field-consent),
+  .lp-form-card .path-group > .field:has(textarea) {
+    grid-column: 1 / -1;
+  }
+
+  .lp-form-card .path-group .field {
+    align-content: start;
+  }
+
+  .lp-form-card .field-group:not([data-field='path']) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .lp-form-card .field-group > :is(legend, .field-hint, .field-error) {
+    grid-column: 1 / -1;
+  }
+
+  .lp-form-card [data-field='path'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+  }
+}
+
+.lp-form-card .form-end .button {
+  min-height: 56px;
+  padding-inline: 1.75rem;
+  border-radius: 14px;
+  background: var(--lp-signal);
+}
+
+/* ---------- Footer ---------- */
+
+.lp-footer {
+  padding-block: 0 2.5rem;
+  font-size: 0.85rem;
+}
+
+.lp-footer .shell {
+  display: grid;
+  gap: 0.5rem;
+  padding-block-start: 1.35rem;
+  border-top: 1px solid #c9d4f2;
+}
+
+.lp-signature {
+  font-weight: 600;
+}
+
+.lp-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--lp-signal);
+}

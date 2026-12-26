@@ -8,8 +8,11 @@ import '../styles/global.css';
 
 type Props = SeoProps & {
   page?: string;
-  /** 'slim' swaps the main header and footer for the short enquiry ones. */
-  chrome?: 'slim';
+  /**
+   * 'slim' swaps the main header and footer for the short enquiry ones.
+   * 'landing' shows neither: the page fills the header and footer slots.
+   */
+  chrome?: 'slim' | 'landing';
   /** Set false to keep analytics off a page. */
   analytics?: boolean;
 };
@@ -41,7 +44,13 @@ const beaconToken = analytics
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    {chrome === 'slim' ? <SlimHeader /> : <Header />}
+    {chrome === 'landing' ? (
+      <slot name="header" />
+    ) : chrome === 'slim' ? (
+      <SlimHeader />
+    ) : (
+      <Header />
+    )}
     <main
       id="main"
       class={
@@ -55,7 +64,13 @@ const beaconToken = analytics
     >
       <slot />
     </main>
-    {chrome === 'slim' ? <SlimFooter /> : <Footer />}
+    {chrome === 'landing' ? (
+      <slot name="footer" />
+    ) : chrome === 'slim' ? (
+      <SlimFooter />
+    ) : (
+      <Footer />
+    )}
     {beaconToken && (
       <script
         is:inline

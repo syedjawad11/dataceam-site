@@ -46,16 +46,23 @@ export const messages = {
   choose: 'Please choose one.',
   tick: 'Please tick at least one.',
   email: 'Please enter a valid email address.',
-  consent: 'Please tick the box so I can reply to you.',
+  consent: 'Please tick the box to send the form.',
   failed:
     "Sorry, that didn't send. Please try again, or email hello@dataceam.com.",
   tooLong: 'Please make this shorter.',
 } as const;
 
+/** Submit button text. `fallback` shows when the script has not run. */
+export const submitLabels = {
+  company: 'Check my company',
+  partner: 'Send me the details',
+  fallback: 'Send',
+} as const;
+
 export const thankYouHeading = 'Thank you';
 export const thankYou: Record<EnquiryPath, string> = {
   company:
-    "Thanks. I read every enquiry myself and reply within 2 working days. If a buyer's published criteria fit, I'll name the buyer and explain its process before anything else happens.",
+    "Thanks. I read every enquiry myself and reply within 2 working days. If a buyer's published criteria fit, I'll share your company details with that buyer and tell you who to expect to hear from.",
   partner:
     "Thanks. I'll reply within 2 working days with how the referral programme works and a sign-up link.",
 };
@@ -456,7 +463,7 @@ export const companyFields: readonly FieldDef[] = [
   {
     key: 'c_consent',
     label:
-      'I agree that Dataceam may contact me about this enquiry. My details are not passed to any buyer until I say yes.',
+      'By sending this form, I agree that Syed Jawad can contact me about this enquiry and share my company details with AI companies that license business data.',
     type: 'consent',
     required: true,
   },
@@ -529,7 +536,7 @@ export const partnerFields: readonly FieldDef[] = [
   {
     key: 'p_consent',
     label:
-      'I agree that Dataceam may contact me with details of the referral programme and a sign-up link.',
+      'I agree that Syed Jawad can contact me with details of the referral programme and a sign-up link.',
     type: 'consent',
     required: true,
   },
