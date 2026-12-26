@@ -187,12 +187,14 @@ function lintSource(filename, source) {
     ![
       'dist/disclosure/index.html',
       'dist/privacy/index.html',
+      'dist/start/index.html',
       'content/disclosure.md',
       'content/privacy.md',
+      'content/start.md',
     ].includes(normalized)
   ) {
     errors.push(
-      `${filename}: Syed Jawad may appear only on disclosure and privacy pages`,
+      `${filename}: Syed Jawad may appear only on the disclosure, privacy and start pages`,
     );
   }
   return errors;
@@ -712,8 +714,10 @@ function selfTest() {
   for (const file of [
     'dist/disclosure/index.html',
     'dist/privacy/index.html',
+    'dist/start/index.html',
     'content/disclosure.md',
     'content/privacy.md',
+    'content/start.md',
   ]) {
     assert.deepEqual(lintSource(file, 'Syed Jawad'), []);
   }

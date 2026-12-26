@@ -162,6 +162,10 @@ test.describe('validateEnquiry', () => {
   });
 });
 
+const submit = (page: Page) =>
+  page.locator('[data-enquiry-form] button[type="submit"]');
+const tab = (page: Page, name: string) =>
+  page.getByRole('button', { name, exact: true });
 const group = (page: Page, path: string) =>
   page.locator(`[data-path-group="${path}"]`);
 
@@ -183,7 +187,7 @@ async function fillCompany(page: Page) {
   await box.getByLabel('Documents').check();
   await box.getByLabel('Support tickets').check();
   await box.getByLabel('The company', { exact: true }).check();
-  await box.getByLabel(/^I agree that Dataceam may contact me/).check();
+  await box.getByLabel(/agree that Syed Jawad can contact me/).check();
 }
 
 async function fillPartner(page: Page) {
@@ -195,7 +199,7 @@ async function fillPartner(page: Page) {
   await box.getByLabel('Agency').check();
   await box.getByLabel('6 to 20').check();
   await box.getByLabel('Not yet').check();
-  await box.getByLabel(/^I agree that Dataceam may contact me/).check();
+  await box.getByLabel(/agree that Syed Jawad can contact me/).check();
 }
 
 /** Answers the form's POST and returns the bodies it received. */
@@ -216,21 +220,59 @@ async function mockEndpoint(page: Page, status = 200, body = { ok: true }) {
 }
 
 test.describe('/start/ form', () => {
-  test('shows the first question alone, then the chosen path', async ({
+  test('opens on the company path, then follows the choice', async ({
     page,
   }) => {
     await page.goto('/start/');
     await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1 > [data-landing="company"]')).toBeVisible();
+    await expect(page.locator('h1 > [data-landing="partner"]')).toBeHidden();
+    await expect(page.locator('.site-header')).toHaveCount(0);
     const form = page.locator('[data-enquiry-form]');
     await expect(form).toHaveAttribute('method', 'post');
     await expect(form).toHaveAttribute('action', '/api/enquiry/');
     await expect(form).toHaveClass(/is-enhanced/);
-    await expect(page.getByRole('group', { name: 'About you' })).toBeHidden();
-    await expect(group(page, 'company')).toBeHidden();
+    await expect(page.getByLabel(companyChoice)).toBeChecked();
+    await expect(
+      page.getByRole('group', { name: 'About you', exact: true }),
+    ).toBeHidden();
+    await expect(group(page, 'company')).toBeVisible();
     await expect(group(page, 'partner')).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Send' })).toBeHidden();
+    await expect(submit(page)).toHaveText('Check my company');
+    await expect(tab(page, 'I own a company')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
 
-    const top = await page.locator('h1').boundingBox();
+    // The buttons at the top switch the copy and the form together.
+    await tab(page, 'I know a company').click();
+    await expect(page.locator('h1 > [data-landing="partner"]')).toBeVisible();
+    await expect(page.locator('h1 > [data-landing="company"]')).toBeHidden();
+    await expect(page.getByLabel(partnerChoice)).toBeChecked();
+    await expect(group(page, 'partner')).toBeVisible();
+    await expect(group(page, 'company')).toBeHidden();
+    await expect(submit(page)).toHaveText('Send me the details');
+    await expect(tab(page, 'I know a company')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(
+      page.getByRole('heading', { name: 'The companies they look for' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Three checks' }),
+    ).toBeHidden();
+    await tab(page, 'I own a company').click();
+    await expect(page.locator('h1 > [data-landing="company"]')).toBeVisible();
+    await expect(page.locator('h1 > [data-landing="partner"]')).toBeHidden();
+    await expect(
+      page.getByText(
+        'Syed Jawad - Authorized Channel Partner | Independent Contractor',
+      ),
+    ).toBeVisible();
+    await page.getByRole('link', { name: 'Check if my company fits' }).click();
+    await expect(page.locator('#form')).toBeInViewport();
+
     await page.getByLabel(companyChoice).check();
     await expect(group(page, 'company')).toBeVisible();
     await expect(group(page, 'partner')).toBeHidden();
@@ -243,8 +285,7 @@ test.describe('/start/ form', () => {
       '',
     );
     await expect(page.locator('#p_name')).toBeDisabled();
-    await expect(page.getByRole('button', { name: 'Send' })).toBeVisible();
-    expect(await page.locator('h1').boundingBox()).toEqual(top);
+    await expect(submit(page)).toBeVisible();
 
     await page.getByLabel(partnerChoice).check();
     await expect(group(page, 'partner')).toBeVisible();
@@ -305,7 +346,7 @@ test.describe('/start/ form', () => {
   test('an empty submit shows errors and sends nothing', async ({ page }) => {
     const posts = await mockEndpoint(page);
     await page.goto('/start/?path=company');
-    await page.getByRole('button', { name: 'Send' }).click();
+    await submit(page).click();
 
     const error = (key: string) => page.locator(`#${key}-error`);
     await expect(error('c_name')).toHaveText(messages.required);
@@ -339,7 +380,7 @@ test.describe('/start/ form', () => {
       'true',
     );
     await page.locator('#c_email').fill('not-an-email');
-    await page.getByRole('button', { name: 'Send' }).click();
+    await submit(page).click();
     await expect(error('c_email')).toHaveText(messages.email);
     expect(posts).toHaveLength(0);
   });
@@ -361,8 +402,9 @@ test.describe('/start/ form', () => {
 
     await page.goto('/start/?path=nobody');
     await expect(page.getByLabel(partnerChoice)).not.toBeChecked();
-    await expect(page.getByLabel(companyChoice)).not.toBeChecked();
+    await expect(page.getByLabel(companyChoice)).toBeChecked();
     await expect(group(page, 'partner')).toBeHidden();
+    await expect(group(page, 'company')).toBeVisible();
   });
 
   test('sends only the company path and shows its thank-you', async ({
@@ -371,7 +413,7 @@ test.describe('/start/ form', () => {
     const posts = await mockEndpoint(page);
     await page.goto('/start/?src=ig');
     await fillCompany(page);
-    await page.getByRole('button', { name: 'Send' }).click();
+    await submit(page).click();
 
     const thanks = page.locator('[data-enquiry-thanks]');
     await expect(
@@ -401,7 +443,7 @@ test.describe('/start/ form', () => {
     // Entries typed into the other path first must not be sent.
     await page.locator('#c_name').fill('Wrong path');
     await fillPartner(page);
-    await page.getByRole('button', { name: 'Send' }).click();
+    await submit(page).click();
 
     const thanks = page.locator('[data-enquiry-thanks]');
     await expect(thanks).toContainText(thankYou.partner);
@@ -421,7 +463,7 @@ test.describe('/start/ form', () => {
     const posts = await mockEndpoint(page, 502, { ok: false });
     await page.goto('/start/');
     await fillPartner(page);
-    const send = page.getByRole('button', { name: 'Send' });
+    const send = submit(page);
     await send.click();
     await expect(page.locator('[data-form-status]')).toHaveText(
       messages.failed,
@@ -458,9 +500,7 @@ test.describe('/start/ form', () => {
             await control.evaluate((node) => getComputedStyle(node).fontSize),
           ),
         ).toBeGreaterThanOrEqual(16);
-      const send = (await page
-        .getByRole('button', { name: 'Send' })
-        .boundingBox())!;
+      const send = (await submit(page).boundingBox())!;
       expect(send.height).toBeGreaterThanOrEqual(44);
     }
   });
@@ -472,8 +512,7 @@ test.describe('/start/ form', () => {
       '/start/?path=partner',
     ]) {
       await page.goto(url);
-      if (url.includes('path='))
-        await page.getByRole('button', { name: 'Send' }).click();
+      if (url.includes('path=')) await submit(page).click();
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations, url).toEqual([]);
     }
@@ -489,11 +528,14 @@ test.describe('/start/ without JavaScript', () => {
     await page.goto('/start/');
     await expect(group(page, 'company')).toBeVisible();
     await expect(group(page, 'partner')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Send' })).toBeVisible();
+    await expect(submit(page)).toBeVisible();
     await expect(page.locator('form [required]')).toHaveCount(0);
     await expect(page.locator('form :disabled')).toHaveCount(0);
     await expect(page.locator('#c_name')).toBeEditable();
     await expect(page.locator('#p_name')).toBeEditable();
+    await expect(page.locator('.lp-tabs')).toBeHidden();
+    await expect(page.locator('h1')).toContainText('Is your data worth');
+    await expect(submit(page)).toHaveText('Send');
     expect(await page.locator('form noscript').innerHTML()).toContain(
       'Fill in only the group that fits you',
     );

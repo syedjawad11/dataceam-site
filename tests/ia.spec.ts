@@ -44,8 +44,6 @@ for (const url of ['/', '/jobs/']) {
 }
 
 const slimPages = ['/companies/', '/partners/'];
-if (existsSync(new URL('../dist/start/index.html', import.meta.url)))
-  slimPages.push('/start/');
 for (const url of slimPages) {
   for (const width of [360, 1280]) {
     test(`${url} has the slim header and footer at ${width}px`, async ({

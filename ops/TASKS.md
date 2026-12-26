@@ -677,3 +677,20 @@ Acceptance:
 - [ ] no buyer or programme name and no `[TO FILL` in the built `start`, `partners`, `companies`, `faq` pages
 - [ ] `git diff main --stat`: no other page changed except the main footer link
 - [ ] Real delivery (Sheet row + email) tested on the preview after Jawad's steps in `ops/forms/SETUP.md`
+
+## T-034 — Landing page at `/start/`
+Status: in review, waiting for Jawad's approve · Branch `claude/project-thread-ml3k02` · Code by Claude in Jawad's project thread (one-time exception, Jawad 2026-12-26)
+Source: the preview Jawad approved on 2026-12-26 and his messages that day: no location; signature "Syed Jawad - Authorized Channel Partner | Independent Contractor"; no "how I'm paid" section; the company consent names Syed Jawad and covers sharing the company details with AI companies, as a required tick box; no "no past deals" line; the steps say the details are shared and the AI company then contacts the owner to set up a meeting.
+Copy is final in `content/start.md`. Code takes its wording from there.
+
+Done in this task:
+1. `src/config/landing.ts`: the copy for both paths. `src/config/enquiry.ts`: new consent lines, company thank-you, consent error, `submitLabels`. Field keys unchanged, so the Sheet columns and `ops/forms/apps-script.gs` stay as they are.
+2. `src/pages/start.astro` + `src/styles/landing.css`: top strip, two path buttons, hero with the figure card, three steps, three checks, plain facts, common questions, the form in a card, signature footer. Both paths are in the HTML; `html[data-path]` decides which one shows. `Base.astro` takes `chrome="landing"` (header and footer slots).
+3. `src/scripts/enquiry-form.ts`: company path by default, the buttons and the form's own radio stay in step, the submit button text follows the path.
+4. `content/privacy.md`, `content/companies.md` + `src/pages/companies.astro`, `content/faq.md`: sharing with a buyer now rests on the form's tick box; the buyer is named on the day of the introduction; automatic emails are mentioned.
+5. `scripts/content-lint.mjs`: "Syed Jawad" allowed on `/start/` and in `content/start.md`. Tests updated (`tests/start.spec.ts`, `tests/ia.spec.ts`).
+
+Acceptance:
+- [x] `npm run check` green; `npx playwright test` green (137 tests)
+- [ ] Jawad reviews the preview and the privacy wording
+- [ ] Real delivery (Sheet row + email) tested on the preview after Jawad's steps in `ops/forms/SETUP.md`

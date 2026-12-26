@@ -54,7 +54,7 @@ Yes. For liquidators and insolvency practitioners, a company's records can be an
 
 ## Who are the buyers?
 
-I take part in the referral programmes of a small number of AI-data buyers. I don't list them here because programmes open and close. Before any introduction I tell you exactly which buyer it is, and nothing happens without your OK.
+I take part in the referral programmes of a small number of AI-data buyers. I don't list them here because programmes open and close. When you send the company form, you agree that I can share your company details with a buyer whose published criteria fit. I tell you which buyer it is on the day I introduce you.
 
 ## What does referring a company involve?
 

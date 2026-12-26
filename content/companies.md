@@ -75,8 +75,8 @@ Not sure? Fill in the short form (/start/?src=site&path=company) and I'll tell y
 ## How an introduction works
 
 1. **You fill in a short form.** A few questions: what the company does, roughly how many staff, where its records are and for how long. No data changes hands.
-2. **I tell you if there's a fit, and with whom.** If a buyer's published criteria fit, I name the buyer and explain its process. If nothing fits, I say so.
-3. **I introduce you, with your OK.** Depending on the buyer, you register through my referral link or I submit your company by name. From then on you deal with the buyer directly.
+2. **I check the fit.** If a buyer's published criteria fit, I share your company details with that buyer, as you agreed on the form. If nothing fits, I say so.
+3. **I tell you who to expect.** On the day I introduce you, I tell you which buyer it is. Depending on the buyer, you register through my referral link or I submit your company by name. From then on you deal with the buyer directly.
 4. **The buyer reviews and decides.** Buyers run their own checks, often a short interview and then a call about your data. Any agreement, price and payment is between you and them.
 
 ## Before you sign
@@ -100,7 +100,7 @@ Take your own legal and data-protection advice before you sign.
 
 I take part in the referral programmes of a small number of AI-data buyers. I'm not employed by any of them, I don't speak or sign for them, and I can't promise you anything on their behalf.
 
-I don't name the buyers on this site because the list changes as programmes open and close. Before any introduction I'll tell you exactly which company it is, and you decide.
+I don't name the buyers on this site because the list changes as programmes open and close. When you send the form, you agree that I can share your company details with a buyer whose criteria fit. I tell you which buyer it is on the day I introduce you.
 
 [Disclosure, visible, exact:] Dataceam is a referrer only. If a company I introduce signs with a buyer, the buyer may pay me a referral fee. You pay nothing for the introduction.
 

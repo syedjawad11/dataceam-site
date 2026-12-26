@@ -1,6 +1,8 @@
 /**
  * Enquiry form on /start/.
- * Shows only the chosen path, checks it, and sends it with fetch.
+ * Shows only the chosen path (the company path unless the link or the visitor
+ * says otherwise), swaps the landing copy to match, checks the entry and sends
+ * it with fetch.
  * Without this script the form still works: both groups show, the browser
  * posts the form and the server checks it.
  */
@@ -11,6 +13,7 @@ import {
   isPath,
   messages,
   paths,
+  submitLabels,
   thankYou,
   thankYouHeading,
   type EnquiryErrors,
@@ -143,8 +146,16 @@ export function initEnquiryForm(): void {
     }
   };
 
+  const tabs = [
+    ...document.querySelectorAll<HTMLButtonElement>('[data-path-tab]'),
+  ];
   const applyPath = () => {
     const chosen = chosenPath();
+    // The landing copy follows the path: see [data-landing] in landing.css.
+    if (chosen) document.documentElement.dataset.path = chosen;
+    for (const tab of tabs)
+      tab.setAttribute('aria-pressed', String(tab.dataset.pathTab === chosen));
+    button.textContent = chosen ? submitLabels[chosen] : submitLabels.fallback;
     for (const [path, group] of groups) {
       const active = path === chosen;
       group.hidden = !active;
@@ -159,12 +170,22 @@ export function initEnquiryForm(): void {
   const params = new URLSearchParams(window.location.search);
   source.value = cleanSource(params.get('src'));
   const wanted = params.get('path');
-  if (isPath(wanted)) {
+  const choose = (path: EnquiryPath) => {
     const radio = form.querySelector<HTMLInputElement>(
-      `input[name="path"][value="${wanted}"]`,
+      `input[name="path"][value="${path}"]`,
     );
     if (radio) radio.checked = true;
-  }
+  };
+  // A page restored from history may already have a choice: keep it.
+  if (isPath(wanted)) choose(wanted);
+  else if (!chosenPath()) choose('company');
+  for (const tab of tabs)
+    tab.addEventListener('click', () => {
+      const path = tab.dataset.pathTab;
+      if (!isPath(path)) return;
+      choose(path);
+      applyPath();
+    });
 
   form.noValidate = true; // the messages below replace the browser's own
   form.classList.add('is-enhanced');
