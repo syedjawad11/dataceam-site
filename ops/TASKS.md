@@ -679,7 +679,7 @@ Acceptance:
 - [ ] Real delivery (Sheet row + email) tested on the preview after Jawad's steps in `ops/forms/SETUP.md`
 
 ## T-034 — Landing page at `/start/`
-Status: in review, waiting for Jawad's approve · Branch `claude/project-thread-ml3k02` · Code by Claude in Jawad's project thread (one-time exception, Jawad 2026-12-26)
+Status: merged (PR #34, 2026-12-26), delivery test still open · Branch `claude/project-thread-ml3k02` · Code by Claude in Jawad's project thread (one-time exception, Jawad 2026-12-26)
 Source: the preview Jawad approved on 2026-12-26 and his messages that day: no location; signature "Syed Jawad - Authorized Channel Partner | Independent Contractor"; no "how I'm paid" section; the company consent names Syed Jawad and covers sharing the company details with AI companies, as a required tick box; no "no past deals" line; the steps say the details are shared and the AI company then contacts the owner to set up a meeting.
 Copy is final in `content/start.md`. Code takes its wording from there.
 

@@ -62,7 +62,7 @@ export const submitLabels = {
 export const thankYouHeading = 'Thank you';
 export const thankYou: Record<EnquiryPath, string> = {
   company:
-    "Thanks. I read every enquiry myself and reply within 2 working days. If a buyer's published criteria fit, I'll share your company details with that buyer and tell you who to expect to hear from.",
+    "Thanks. I read every enquiry myself and reply within 2 working days. If a buyer's published criteria fit, I'll share your company details with that buyer and they will reach out to you to set up a meeting.",
   partner:
     "Thanks. I'll reply within 2 working days with how the referral programme works and a sign-up link.",
 };

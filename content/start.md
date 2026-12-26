@@ -178,7 +178,7 @@ You see the full programme terms before you sign up.
 
 [Shown on the page after a successful submit, in place of the form. Heading:] Thank you
 
-- Company path: Thanks. I read every enquiry myself and reply within 2 working days. If a buyer's published criteria fit, I'll share your company details with that buyer and tell you who to expect to hear from.
+- Company path: Thanks. I read every enquiry myself and reply within 2 working days. If a buyer's published criteria fit, I'll share your company details with that buyer and they will reach out to you to set up a meeting.
 - Partner path: Thanks. I'll reply within 2 working days with how the referral programme works and a sign-up link.
 
 ## Never ask for
