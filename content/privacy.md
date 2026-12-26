@@ -12,7 +12,7 @@ Last updated: 26 December 2026
 
 ## Who runs this site
 
-dataceam.com is run by Syed Jawad, an individual based in Malta, trading as Dataceam ("I", "me"). I'm the controller of the personal data described on this page. You can reach me at [hello@dataceam.com](mailto:hello@dataceam.com).
+dataceam.com is run by Syed Jawad, an individual trading as Dataceam ("I", "me"). I'm the controller of the personal data described on this page. You can reach me at [hello@dataceam.com](mailto:hello@dataceam.com).
 
 ## What Dataceam does
 
@@ -75,7 +75,7 @@ I keep form entries and emails only as long as I need them to reply and follow u
 
 ## Your rights
 
-You can ask me to access, correct or delete your personal data, to restrict or object to how I use it, or to send you a copy in a portable format. Email [hello@dataceam.com](mailto:hello@dataceam.com) and I'll reply within one month. You can also complain to Malta's Information and Data Protection Commissioner (IDPC), or to the data protection authority where you live or work.
+You can ask me to access, correct or delete your personal data, to restrict or object to how I use it, or to send you a copy in a portable format. Email [hello@dataceam.com](mailto:hello@dataceam.com) and I'll reply within one month. You can also complain to the data protection authority where you live or work.
 
 ## Changes
 
