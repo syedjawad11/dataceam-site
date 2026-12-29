@@ -178,8 +178,8 @@ You see the full programme terms before you sign up.
 
 [Shown on the page after a successful submit, in place of the form. Heading:] Thank you
 
-- Company path: Thanks. I read every enquiry myself and reply within 2 working days. If a buyer's published criteria fit, I'll share your company details with that buyer and they will reach out to you to set up a meeting.
-- Partner path: Thanks. I'll reply within 2 working days with how the referral programme works and a sign-up link.
+- Company path: Thank you for your interest! I'll review your details and reply within 1 business day. In the meantime, please check your inbox and spam folder for my confirmation email. If you find it in spam, please mark it as "Not spam". If a buyer's published criteria fit, I'll share your company details with that buyer and they will reach out to you to set up a meeting.
+- Partner path: Thank you for signing up! Your partner link is on its way by email. Please check your inbox and your spam folder. If it hasn't arrived within 1 hour, message me the word RESEND on Instagram and I'll send it to you there. [Wording agreed by Jawad, 2026-12-29, in the "I" voice. No account name yet: Jawad is opening a new Instagram account and will give its name later.]
 
 ## Never ask for
 
