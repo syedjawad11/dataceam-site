@@ -60,13 +60,10 @@ export const submitLabels = {
 } as const;
 
 export const thankYouHeading = 'Thank you';
-/** Instagram account named in the partner thank-you, without the @. */
-export const instagramHandle = 'dataceam_ai';
-
 export const thankYou: Record<EnquiryPath, string> = {
   company:
     "Thank you for your interest! I'll review your details and reply within 1 business day. In the meantime, please check your inbox and spam folder for my confirmation email. If you find it in spam, please mark it as \"Not spam\". If a buyer's published criteria fit, I'll share your company details with that buyer and they will reach out to you to set up a meeting.",
-  partner: `Thank you for signing up! Your partner link is on its way by email. Please check your inbox and your spam folder. If it hasn't arrived within 1 hour, message me the word RESEND on Instagram at @${instagramHandle} and I'll send it to you there.`,
+  partner: `Thank you for signing up! Your partner link is on its way by email. Please check your inbox and your spam folder. If it hasn't arrived within 1 hour, message me the word RESEND on Instagram and I'll send it to you there.`,
 };
 
 export const roles = [
