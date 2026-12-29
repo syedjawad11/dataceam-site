@@ -318,7 +318,9 @@ test('a plain form post gets the thank-you page', async () => {
   expect(response.headers.get('Content-Type')).toContain('text/html');
   const html = await response.text();
   expect(html).toContain('<h1>Thank you</h1>');
-  expect(html).toContain(thankYou.company.replaceAll("'", '&#39;'));
+  expect(html).toContain(
+    thankYou.company.replaceAll("'", '&#39;').replaceAll('"', '&quot;'),
+  );
   expect(html).toContain('<a href="/start/">');
   expect(html).toContain('noindex');
   expect(html).not.toContain(BACK_HINT);
