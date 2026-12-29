@@ -42,7 +42,7 @@ It depends on the data: type, volume, age, quality and current buyer demand. The
 
 ## How long does it take?
 
-I reply to every enquiry within 2 working days. The buyer's review, contract and data delivery take as long as the buyer and the size of the data set need.
+I reply to every enquiry within 1 business day. The buyer's review, contract and data delivery take as long as the buyer and the size of the data set need.
 
 ## Do I have to sell my company?
 

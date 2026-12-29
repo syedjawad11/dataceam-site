@@ -121,6 +121,6 @@ I don't name the buyers on this site because the list changes as programmes open
 
 ### Check if your company fits
 
-Answer a few questions about your company. I'll reply within 2 working days with whether a buyer is likely to fit, which one, and what it publishes. No commitment, and no data shared.
+Answer a few questions about your company. I'll reply within 1 business day with whether a buyer is likely to fit, which one, and what it publishes. No commitment, and no data shared.
 
 [Button: Check if your company fits → /start/?src=site&path=company] Or write directly to [site.email]

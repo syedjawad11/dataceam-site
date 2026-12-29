@@ -60,7 +60,7 @@ Brief: `claude-code-brief-form-and-pages.md` (Jawad's file, not committed). Spec
 - `/start/`: one form, two paths (company, partner). `?src=` is stored as the source (`site`, `ig`, `x`, `fb`); `?path=company|partner` preselects the path. The link for the Instagram bio is `https://dataceam.com/start/?src=ig`.
 - Entries: Cloudflare Pages Function `functions/api/enquiry.ts` → Google Apps Script (`ops/forms/apps-script.gs`) → Google Sheet row + email to hello@. Jawad's setup steps: `ops/forms/SETUP.md`. Until the four Pages variables are set the form shows a "please email" error and stores nothing.
 - `/partners/` is new. `/start/`, `/partners/` and `/companies/` use a slim header and footer and the "I" voice (so does the FAQ), with no name and no location (Jawad, 2026-12-25).
-- Reply time 2 working days; entries kept at most 12 months (Jawad, 2026-12-25).
+- Reply time: 1 business day on the company thank-you, the FAQ and `/companies/` (Jawad, 2026-12-29); `/partners/` still says 2 working days. Entries kept at most 12 months (Jawad, 2026-12-25).
 - `content/privacy.md` is a DRAFT that needs Jawad's review before merge.
 - After go-live: Jawad submits `https://dataceam.com/sitemap-index.xml` in Google Search Console.
 
