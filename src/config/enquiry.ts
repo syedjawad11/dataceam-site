@@ -50,6 +50,8 @@ export const messages = {
   failed:
     "Sorry, that didn't send. Please try again, or email hello@dataceam.com.",
   tooLong: 'Please make this shorter.',
+  companyEmail:
+    "Please use your company email address. Personal addresses such as Gmail or Outlook can't be accepted here.",
 } as const;
 
 /** Submit button text. `fallback` shows when the script has not run. */
@@ -346,6 +348,8 @@ export type FieldDef = {
   inputmode?: 'email' | 'url' | 'text';
   /** True for website and Instagram: no automatic capital letter. */
   noCapitals?: boolean;
+  /** True for the company path's email: free and personal providers are refused. */
+  companyEmailOnly?: boolean;
 };
 
 export const companyFields: readonly FieldDef[] = [
@@ -369,6 +373,8 @@ export const companyFields: readonly FieldDef[] = [
     label: 'Work email',
     type: 'email',
     required: true,
+    hint: 'Your company address, not Gmail, Outlook or similar.',
+    companyEmailOnly: true,
     max: limits.email,
     autocomplete: 'email',
     inputmode: 'email',
@@ -559,6 +565,108 @@ export type EnquiryResult =
 
 const EMAIL = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
+/**
+ * Free and personal email providers, refused on the company path.
+ * `brands` match with any country ending (yahoo.co.uk, hotmail.fr, gmx.de);
+ * `domains` match exactly. Subdomains of either match too.
+ */
+const personalEmailBrands = [
+  'gmail',
+  'googlemail',
+  'outlook',
+  'hotmail',
+  'live',
+  'msn',
+  'yahoo',
+  'ymail',
+  'rocketmail',
+  'icloud',
+  'aol',
+  'proton',
+  'protonmail',
+  'gmx',
+  'zoho',
+  'zohomail',
+  'yandex',
+  'tutanota',
+  'tuta',
+  'fastmail',
+  'hushmail',
+  'rediffmail',
+  'mail',
+  'inbox',
+  'email',
+] as const;
+const personalEmailDomains = [
+  'me.com',
+  'mac.com',
+  'pm.me',
+  'hey.com',
+  'duck.com',
+  'passport.com',
+  'windowslive.com',
+  'web.de',
+  'freenet.de',
+  't-online.de',
+  'mail.ru',
+  'bk.ru',
+  'list.ru',
+  'inbox.ru',
+  'qq.com',
+  '163.com',
+  '126.com',
+  'sina.com',
+  'naver.com',
+  'daum.net',
+  'hanmail.net',
+  'libero.it',
+  'virgilio.it',
+  'orange.fr',
+  'wanadoo.fr',
+  'free.fr',
+  'laposte.net',
+  'sfr.fr',
+  'seznam.cz',
+  'wp.pl',
+  'o2.pl',
+  'interia.pl',
+  'onet.pl',
+  'ukr.net',
+  'btinternet.com',
+  'sky.com',
+  'comcast.net',
+  'verizon.net',
+  'att.net',
+  'sbcglobal.net',
+  'bellsouth.net',
+  'cox.net',
+  'earthlink.net',
+  'mailinator.com',
+  'guerrillamail.com',
+  '10minutemail.com',
+  'yopmail.com',
+  'tempmail.com',
+] as const;
+/** Country endings a brand may carry: .com, .de, .co.uk, .com.au and so on. */
+const BRAND_ENDING = /^(?:[a-z]{2,3}|(?:com?|net|org)\.[a-z]{2})$/;
+
+/** True when the address is at a free or personal provider. */
+export function isPersonalEmail(email: string): boolean {
+  const domain = email.slice(email.lastIndexOf('@') + 1).toLowerCase();
+  const labels = domain.split('.');
+  for (let start = 0; start < labels.length - 1; start += 1) {
+    const rest = labels.slice(start);
+    if ((personalEmailDomains as readonly string[]).includes(rest.join('.')))
+      return true;
+    if (
+      (personalEmailBrands as readonly string[]).includes(rest[0]) &&
+      BRAND_ENDING.test(rest.slice(1).join('.'))
+    )
+      return true;
+  }
+  return false;
+}
+
 export function isPath(value: unknown): value is EnquiryPath {
   return (paths as readonly unknown[]).includes(value);
 }
@@ -606,6 +714,8 @@ export function fieldError(
   if (!text) return field.required ? messages.required : undefined;
   if (field.max && text.length > field.max) return messages.tooLong;
   if (field.type === 'email' && !EMAIL.test(text)) return messages.email;
+  if (field.companyEmailOnly && isPersonalEmail(text))
+    return messages.companyEmail;
   return undefined;
 }
 
