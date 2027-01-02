@@ -120,7 +120,7 @@ You see the full programme terms before you sign up.
 |---|---|---|---|
 | Your name | Text | Yes | |
 | Your role | Choice | Yes | Owner or founder · Director · Manager · Liquidator or trustee · Other |
-| Work email | Email | Yes | |
+| Work email | Email | Yes | Hint: "Your company address, not Gmail, Outlook or similar." Free and personal providers (Gmail, Outlook, Hotmail, Yahoo, iCloud, Proton, GMX and similar, in every country version) are refused on the company path only (Jawad, 2027-01-02). |
 | Company name | Text | Yes | |
 | Company website | Text | Yes | Hint: "For example yourcompany.com" |
 | Country | Choice (country list) | Yes | |
@@ -170,6 +170,7 @@ You see the full programme terms before you sign up.
 - Choice not made: "Please choose one."
 - Tick-box group empty: "Please tick at least one."
 - Email not valid: "Please enter a valid email address."
+- Personal email on the company path: "Please use your company email address. Personal addresses such as Gmail or Outlook can't be accepted here."
 - Consent not ticked: "Please tick the box to send the form."
 - Text too long: "Please make this shorter."
 - Sending failed: "Sorry, that didn't send. Please try again, or email hello@dataceam.com."

@@ -115,6 +115,49 @@ test.describe('validateEnquiry', () => {
     }
   });
 
+  test('refuses personal email providers on the company path only', () => {
+    for (const email of [
+      'ada@gmail.com',
+      'ada@GoogleMail.com',
+      'ada@outlook.com',
+      'ada@hotmail.co.uk',
+      'ada@live.fr',
+      'ada@msn.com',
+      'ada@yahoo.com',
+      'ada@yahoo.co.uk',
+      'ada@yahoo.com.au',
+      'ada@icloud.com',
+      'ada@me.com',
+      'ada@aol.com',
+      'ada@proton.me',
+      'ada@protonmail.com',
+      'ada@gmx.de',
+      'ada@mail.com',
+      'ada@zohomail.eu',
+      'ada@mail.yahoo.com',
+    ]) {
+      expect(validateEnquiry({ ...company(), c_email: email }), email).toEqual({
+        ok: false,
+        errors: { c_email: messages.companyEmail },
+      });
+      expect(validateEnquiry({ ...partner(), p_email: email }).ok, email).toBe(
+        true,
+      );
+    }
+    for (const email of [
+      'ada@example.com',
+      'ada@livenation.com',
+      'ada@mail.acme.io',
+      'ada@gmailfactory.com',
+      'ada@protonlabs.co.uk',
+      'ada@live.acme.com',
+      'ada@yahoo-partners.com',
+    ])
+      expect(validateEnquiry({ ...company(), c_email: email }).ok, email).toBe(
+        true,
+      );
+  });
+
   test('refuses text over its limit', () => {
     const result = validateEnquiry({
       ...partner(),
@@ -382,6 +425,20 @@ test.describe('/start/ form', () => {
     await page.locator('#c_email').fill('not-an-email');
     await submit(page).click();
     await expect(error('c_email')).toHaveText(messages.email);
+    await page.locator('#c_email').fill('ada@gmail.com');
+    await page.locator('#c_company').focus();
+    await expect(error('c_email')).toHaveText(messages.companyEmail);
+    await page.locator('#c_email').fill('ada@example.com');
+    await page.locator('#c_company').focus();
+    await expect(error('c_email')).toBeHidden();
+    await page.locator('#c_email').fill('ada@gmail.com');
+    await submit(page).click();
+    await expect(error('c_email')).toHaveText(messages.companyEmail);
+    await expect(page.locator('#c_name')).toHaveValue('Ada');
+    await expect(page.locator('#c_email')).toHaveAttribute(
+      'aria-describedby',
+      'c_email-hint c_email-error',
+    );
     expect(posts).toHaveLength(0);
   });
 

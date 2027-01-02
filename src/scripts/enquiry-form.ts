@@ -198,7 +198,12 @@ export function initEnquiryForm(): void {
     const name = (event.target as Control).name;
     if (name === 'path') applyPath();
     const field = allFields.find(({ key }) => key === name);
-    if (field) setError(field);
+    if (!field) return;
+    // A personal address on the company path is flagged on leaving the field.
+    const early = field.companyEmailOnly
+      ? fieldError(field, readValue(field))
+      : undefined;
+    setError(field, early === messages.companyEmail ? early : undefined);
   });
   form.addEventListener('input', (event) => {
     const name = (event.target as Control).name;
